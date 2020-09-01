@@ -3,7 +3,7 @@
 ```
 git clone git@github.com:SCOREC/omega_h.git
 cd omega_h
-git checkout clang_11
+git checkout clang11
 ```
 
 Create `envCoronaRocm.sh` with the following contents:
