@@ -61,13 +61,13 @@ make
 Produces the following llvm error:
 
 ```
-[ 48%] Building CXX object src/CMakeFiles/omega_h.dir/Omega_h_swap3d.cpp.o
-[ 48%] Building CXX object src/CMakeFiles/omega_h.dir/Omega_h_swap3d_qualities.cpp.o
+[  1%] Building CXX object src/CMakeFiles/omega_h.dir/Omega_h_swap3d_qualities.cpp.o
+cd /g/g19/smith516/develop/build-omega-rocm35/src && /opt/rocm-3.6.0/bin/hipcc   -I/g/g19/smith516/develop/omega_h/src -I/g/g19/smith516/develop/build-omega-rocm35/src -I/g/g19/smith516/develop/omega_h/tpl  --amdgpu-target=gfx906   -std=c++11 -o CMakeFiles/omega_h.dir/Omega_h_swap3d_qualities.cpp.o -c /g/g19/smith516/develop/omega_h/src/Omega_h_swap3d_qualities.cpp
 LLVM ERROR: Unsupported expression in static initializer: addrspacecast ([3 x i32] addrspace(4)* getelementptr inbounds ([1 x [3 x i32]], [1 x [3 x i32]] addrspace(4)* @_ZN7Omega_h6swap3dL11triangles_3E, i64 0, i64 0) to [3 x i32]*)
 PLEASE submit a bug report to https://bugs.llvm.org/ and include the crash backtrace.
 Stack dump:
-0.      Program arguments: /opt/rocm-3.6.0/llvm/bin/llc /var/tmp/smith516/Omega_h_swap3d_qualities-8cc0a2-gfx906-optimized-b86a2c.bc -O3 -mtriple=amdgcn-amd-amdhsa -mcpu=gfx906 -filetype=obj -amdgpu-early-inline-all=true -amdgpu-function-calls=false -o /var/tmp/smith516/Omega_h_swap3d_qualities-8cc0a2-gfx906-6aaa21.o 
-1.      Running pass 'CallGraph Pass Manager' on module '/var/tmp/smith516/Omega_h_swap3d_qualities-8cc0a2-gfx906-optimized-b86a2c.bc'.
+0.      Program arguments: /opt/rocm-3.6.0/llvm/bin/llc /var/tmp/smith516/Omega_h_swap3d_qualities-0a954b-gfx906-optimized-a887e8.bc -O3 -mtriple=amdgcn-amd-amdhsa -mcpu=gfx906 -filetype=obj -amdgpu-early-inline-all=true -amdgpu-function-calls=false -o /var/tmp/smith516/Omega_h_swap3d_qualities-0a954b-gfx906-6404ed.o 
+1.      Running pass 'CallGraph Pass Manager' on module '/var/tmp/smith516/Omega_h_swap3d_qualities-0a954b-gfx906-optimized-a887e8.bc'.
  #0 0x000000000199f16a llvm::sys::PrintStackTrace(llvm::raw_ostream&) (/opt/rocm-3.6.0/llvm/bin/llc+0x199f16a)
  #1 0x000000000199d064 llvm::sys::RunSignalHandlers() (/opt/rocm-3.6.0/llvm/bin/llc+0x199d064)
  #2 0x000000000199d1a3 SignalHandler(int) (/opt/rocm-3.6.0/llvm/bin/llc+0x199d1a3)
@@ -98,7 +98,10 @@ Thread model: posix
 InstalledDir: /opt/rocm-3.6.0/llvm/bin
 clang-11: note: diagnostic msg: Error generating preprocessed source(s).
 make[2]: *** [src/CMakeFiles/omega_h.dir/Omega_h_swap3d_qualities.cpp.o] Error 254
+make[2]: Leaving directory `/g/g19/smith516/develop/build-omega-rocm35'
 make[1]: *** [src/CMakeFiles/omega_h.dir/all] Error 2
+make[1]: Leaving directory `/g/g19/smith516/develop/build-omega-rocm35'
 make: *** [all] Error 2
 ```
-```
+
+see https://github.com/RadeonOpenCompute/ROCm/issues/1212
