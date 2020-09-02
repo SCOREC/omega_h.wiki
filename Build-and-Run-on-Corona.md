@@ -58,176 +58,47 @@ cmake ../omega_h \
 make
 ```
 
-Produces the following errors:
+Produces the following llvm error:
 
 ```
-cd /g/g19/smith516/develop/build-omega-rocm35/src && /opt/rocm-3.6.0/bin/hipcc   -I/g/g19/smith516/develop/omega_h/src -I/g/g19/smith516/develop/build-omega-rocm35/src -I/g/g19/smith516/develop/omega_h/tpl  --amdgpu-target=gfx906   -std=c++11 -o CMakeFiles/omega_h.dir/Omega_h_array.cpp.o -c /g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp
-In file included from /g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:1:
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:283:1: error: no matching constructor for initialization of 'Write<signed char>'
-OMEGA_H_EXPL_INST_DECL(I8)
-^~~~~~~~~~~~~~~~~~~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:278:25: note: expanded from macro 'OMEGA_H_EXPL_INST_DECL'
-  extern template class HostWrite<T>;                                          \
-                        ^~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:77:16: note: in implicit move constructor for 'Omega_h::HostWrite<Omega_h::I8>' first required here
-    : Write<T>(HostWrite<T>(l, name_in)) {}
-               ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:392:1: note: in instantiation of member function 'Omega_h::Write<signed char>::Write' requested here
-INST(I8)
-^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:383:18: note: expanded from macro 'INST'
-  template class Write<T>;                                                     \
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit move constructor)
-class Write {
-      ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit copy constructor)
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:44:3: note: candidate constructor not viable: no known conversion from 'Write<signed char>' to 'Omega_h::LO' (aka 'int') for 1st argument
-  Write(LO size_in, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:47:3: note: candidate constructor not viable: no known conversion from 'Write<signed char>' to 'std::initializer_list<signed char>' for 1st argument
-  Write(std::initializer_list<T> l, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:48:3: note: candidate constructor not viable: no known conversion from 'Write<signed char>' to 'HostWrite<signed char>' for 1st argument
-  Write(HostWrite<T> host_write);
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:32:18: note: candidate constructor not viable: requires 0 arguments, but 1 was provided
-  OMEGA_H_INLINE Write()
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:45:3: note: candidate constructor not viable: requires at least 2 arguments, but 1 was provided
-  Write(LO size_in, T value, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:46:3: note: candidate constructor not viable: requires at least 3 arguments, but 1 was provided
-  Write(LO size_in, T offset, T stride, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:231:22: note: passing argument to parameter 'write_in' here
-  HostWrite(Write<T> write_in);
-                     ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:284:1: error: no matching constructor for initialization of 'Write<int>'
-OMEGA_H_EXPL_INST_DECL(I32)
-^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:278:25: note: expanded from macro 'OMEGA_H_EXPL_INST_DECL'
-  extern template class HostWrite<T>;                                          \
-                        ^~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:77:16: note: in implicit move constructor for 'Omega_h::HostWrite<Omega_h::I32>' first required here
-    : Write<T>(HostWrite<T>(l, name_in)) {}
-               ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:393:1: note: in instantiation of member function 'Omega_h::Write<int>::Write' requested here
-INST(I32)
-^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:383:18: note: expanded from macro 'INST'
-  template class Write<T>;                                                     \
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit move constructor)
-class Write {
-      ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit copy constructor)
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:44:3: note: candidate constructor not viable: no known conversion from 'Write<int>' to 'Omega_h::LO' (aka 'int') for 1st argument
-  Write(LO size_in, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:47:3: note: candidate constructor not viable: no known conversion from 'Write<int>' to 'std::initializer_list<int>' for 1st argument
-  Write(std::initializer_list<T> l, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:48:3: note: candidate constructor not viable: no known conversion from 'Write<int>' to 'HostWrite<int>' for 1st argument
-  Write(HostWrite<T> host_write);
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:32:18: note: candidate constructor not viable: requires 0 arguments, but 1 was provided
-  OMEGA_H_INLINE Write()
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:45:3: note: candidate constructor not viable: requires at least 2 arguments, but 1 was provided
-  Write(LO size_in, T value, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:46:3: note: candidate constructor not viable: requires at least 3 arguments, but 1 was provided
-  Write(LO size_in, T offset, T stride, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:231:22: note: passing argument to parameter 'write_in' here
-  HostWrite(Write<T> write_in);
-                     ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:285:1: error: no matching constructor for initialization of 'Write<long>'
-OMEGA_H_EXPL_INST_DECL(I64)
-^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:278:25: note: expanded from macro 'OMEGA_H_EXPL_INST_DECL'
-  extern template class HostWrite<T>;                                          \
-                        ^~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:77:16: note: in implicit move constructor for 'Omega_h::HostWrite<Omega_h::I64>' first required here
-    : Write<T>(HostWrite<T>(l, name_in)) {}
-               ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:394:1: note: in instantiation of member function 'Omega_h::Write<long>::Write' requested here
-INST(I64)
-^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:383:18: note: expanded from macro 'INST'
-  template class Write<T>;                                                     \
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit move constructor)
-class Write {
-      ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit copy constructor)
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:44:3: note: candidate constructor not viable: no known conversion from 'Write<long>' to 'Omega_h::LO' (aka 'int') for 1st argument
-  Write(LO size_in, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:47:3: note: candidate constructor not viable: no known conversion from 'Write<long>' to 'std::initializer_list<long>' for 1st argument
-  Write(std::initializer_list<T> l, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:48:3: note: candidate constructor not viable: no known conversion from 'Write<long>' to 'HostWrite<long>' for 1st argument
-  Write(HostWrite<T> host_write);
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:32:18: note: candidate constructor not viable: requires 0 arguments, but 1 was provided
-  OMEGA_H_INLINE Write()
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:45:3: note: candidate constructor not viable: requires at least 2 arguments, but 1 was provided
-  Write(LO size_in, T value, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:46:3: note: candidate constructor not viable: requires at least 3 arguments, but 1 was provided
-  Write(LO size_in, T offset, T stride, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:231:22: note: passing argument to parameter 'write_in' here
-  HostWrite(Write<T> write_in);
-                     ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:286:1: error: no matching constructor for initialization of 'Write<double>'
-OMEGA_H_EXPL_INST_DECL(Real)
-^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:278:25: note: expanded from macro 'OMEGA_H_EXPL_INST_DECL'
-  extern template class HostWrite<T>;                                          \
-                        ^~~~~~~~~
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:77:16: note: in implicit move constructor for 'Omega_h::HostWrite<Omega_h::Real>' first required here
-    : Write<T>(HostWrite<T>(l, name_in)) {}
-               ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:395:1: note: in instantiation of member function 'Omega_h::Write<double>::Write' requested here
-INST(Real)
-^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.cpp:383:18: note: expanded from macro 'INST'
-  template class Write<T>;                                                     \
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit move constructor)
-class Write {
-      ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:24:7: note: candidate constructor (the implicit copy constructor)
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:44:3: note: candidate constructor not viable: no known conversion from 'Write<double>' to 'Omega_h::LO' (aka 'int') for 1st argument
-  Write(LO size_in, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:47:3: note: candidate constructor not viable: no known conversion from 'Write<double>' to 'std::initializer_list<double>' for 1st argument
-  Write(std::initializer_list<T> l, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:48:3: note: candidate constructor not viable: no known conversion from 'Write<double>' to 'HostWrite<double>' for 1st argument
-  Write(HostWrite<T> host_write);
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:32:18: note: candidate constructor not viable: requires 0 arguments, but 1 was provided
-  OMEGA_H_INLINE Write()
-                 ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:45:3: note: candidate constructor not viable: requires at least 2 arguments, but 1 was provided
-  Write(LO size_in, T value, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:46:3: note: candidate constructor not viable: requires at least 3 arguments, but 1 was provided
-  Write(LO size_in, T offset, T stride, std::string const& name = "");
-  ^
-/g/g19/smith516/develop/omega_h/src/Omega_h_array.hpp:231:22: note: passing argument to parameter 'write_in' here
-  HostWrite(Write<T> write_in);
-                     ^
-4 errors generated when compiling for gfx906.
-make[2]: *** [src/CMakeFiles/omega_h.dir/Omega_h_array.cpp.o] Error 1
-make[2]: Leaving directory `/g/g19/smith516/develop/build-omega-rocm35'
+[ 48%] Building CXX object src/CMakeFiles/omega_h.dir/Omega_h_swap3d.cpp.o
+[ 48%] Building CXX object src/CMakeFiles/omega_h.dir/Omega_h_swap3d_qualities.cpp.o
+LLVM ERROR: Unsupported expression in static initializer: addrspacecast ([3 x i32] addrspace(4)* getelementptr inbounds ([1 x [3 x i32]], [1 x [3 x i32]] addrspace(4)* @_ZN7Omega_h6swap3dL11triangles_3E, i64 0, i64 0) to [3 x i32]*)
+PLEASE submit a bug report to https://bugs.llvm.org/ and include the crash backtrace.
+Stack dump:
+0.      Program arguments: /opt/rocm-3.6.0/llvm/bin/llc /var/tmp/smith516/Omega_h_swap3d_qualities-8cc0a2-gfx906-optimized-b86a2c.bc -O3 -mtriple=amdgcn-amd-amdhsa -mcpu=gfx906 -filetype=obj -amdgpu-early-inline-all=true -amdgpu-function-calls=false -o /var/tmp/smith516/Omega_h_swap3d_qualities-8cc0a2-gfx906-6aaa21.o 
+1.      Running pass 'CallGraph Pass Manager' on module '/var/tmp/smith516/Omega_h_swap3d_qualities-8cc0a2-gfx906-optimized-b86a2c.bc'.
+ #0 0x000000000199f16a llvm::sys::PrintStackTrace(llvm::raw_ostream&) (/opt/rocm-3.6.0/llvm/bin/llc+0x199f16a)
+ #1 0x000000000199d064 llvm::sys::RunSignalHandlers() (/opt/rocm-3.6.0/llvm/bin/llc+0x199d064)
+ #2 0x000000000199d1a3 SignalHandler(int) (/opt/rocm-3.6.0/llvm/bin/llc+0x199d1a3)
+ #3 0x00002aaaaacde630 __restore_rt (/lib64/libpthread.so.0+0xf630)
+ #4 0x00002aaaabf8c387 raise /usr/src/debug/glibc-2.17-c758a686/signal/../nptl/sysdeps/unix/sysv/linux/raise.c:55:0
+ #5 0x00002aaaabf8da78 abort /usr/src/debug/glibc-2.17-c758a686/stdlib/abort.c:92:0
+ #6 0x000000000192a340 llvm::report_fatal_error(llvm::Twine const&, bool) (/opt/rocm-3.6.0/llvm/bin/llc+0x192a340)
+ #7 0x000000000192a4ae (/opt/rocm-3.6.0/llvm/bin/llc+0x192a4ae)
+ #8 0x0000000000db2d6a llvm::AsmPrinter::lowerConstant(llvm::Constant const*) (/opt/rocm-3.6.0/llvm/bin/llc+0xdb2d6a)
+ #9 0x0000000000db2ade llvm::AsmPrinter::lowerConstant(llvm::Constant const*) (/opt/rocm-3.6.0/llvm/bin/llc+0xdb2ade)
+#10 0x0000000000db86e3 emitGlobalConstantImpl(llvm::DataLayout const&, llvm::Constant const*, llvm::AsmPrinter&, llvm::Constant const*, unsigned long) (/opt/rocm-3.6.0/llvm/bin/llc+0xdb86e3)
+#11 0x0000000000db8cfe emitGlobalConstantImpl(llvm::DataLayout const&, llvm::Constant const*, llvm::AsmPrinter&, llvm::Constant const*, unsigned long) (/opt/rocm-3.6.0/llvm/bin/llc+0xdb8cfe)
+#12 0x0000000000dbb08a llvm::AsmPrinter::emitGlobalVariable(llvm::GlobalVariable const*) (/opt/rocm-3.6.0/llvm/bin/llc+0xdbb08a)
+#13 0x00000000006f08bf llvm::AMDGPUAsmPrinter::emitGlobalVariable(llvm::GlobalVariable const*) (/opt/rocm-3.6.0/llvm/bin/llc+0x6f08bf)
+#14 0x0000000000db6c7a llvm::AsmPrinter::doFinalization(llvm::Module&) (/opt/rocm-3.6.0/llvm/bin/llc+0xdb6c7a)
+#15 0x0000000001317fac llvm::FPPassManager::doFinalization(llvm::Module&) (.localalias.492) (/opt/rocm-3.6.0/llvm/bin/llc+0x1317fac)
+#16 0x0000000000c2fbbc (anonymous namespace)::CGPassManager::runOnModule(llvm::Module&) (/opt/rocm-3.6.0/llvm/bin/llc+0xc2fbbc)
+#17 0x00000000013237d6 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/opt/rocm-3.6.0/llvm/bin/llc+0x13237d6)
+#18 0x00000000006b25c3 compileModule(char**, llvm::LLVMContext&) (/opt/rocm-3.6.0/llvm/bin/llc+0x6b25c3)
+#19 0x0000000000647b15 main (/opt/rocm-3.6.0/llvm/bin/llc+0x647b15)
+#20 0x00002aaaabf78555 __libc_start_main /usr/src/debug/glibc-2.17-c758a686/csu/../csu/libc-start.c:300:0
+#21 0x00000000006ac4f5 _start (/opt/rocm-3.6.0/llvm/bin/llc+0x6ac4f5)
+clang-11: error: unable to execute command: Aborted (core dumped)
+clang-11: error: amdgcn-link command failed due to signal (use -v to see invocation)
+clang version 11.0.0 (/data/jenkins_workspace/centos_pipeline_job_3.6/rocm-rel-3.6/rocm-3.6-43-20200704/7.5/external/llvm-project/clang f7b7e21a21d08df6971d2c77315a0e41b7639334)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/rocm-3.6.0/llvm/bin
+clang-11: note: diagnostic msg: Error generating preprocessed source(s).
+make[2]: *** [src/CMakeFiles/omega_h.dir/Omega_h_swap3d_qualities.cpp.o] Error 254
 make[1]: *** [src/CMakeFiles/omega_h.dir/all] Error 2
-make[1]: Leaving directory `/g/g19/smith516/develop/build-omega-rocm35'
 make: *** [all] Error 2
-
+```
 ```
