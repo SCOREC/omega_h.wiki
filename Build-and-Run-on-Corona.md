@@ -71,7 +71,7 @@ Run tests
 ctest
 ```
 
-The `run_unit_mesh` test fails with the following errors; all other tests pass:
+As of https://github.com/SCOREC/omega_h/tree/790805860d9db0c86327d25b825e61be7aa5b678, the `run_unit_mesh` test fails with the following errors; all other tests pass:
 
 ```
 /g/g19/smith516/develop/omega_h/src/Omega_h_qr.hpp:32: Vector<max_m> Omega_h::householder_vector(Omega_h::Int, Matrix<max_m, max_n>, Omega_h::Int) [max_m = 72, max_n = 4]: Device-side assertion `norm_x > 0.0' failed.
