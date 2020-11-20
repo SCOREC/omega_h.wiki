@@ -89,4 +89,6 @@ The `run_unit_mesh` test fails with the following errors; all other tests pass:
 Aborted (core dumped)
 ```
 
+## resolved issues
+
 https://github.com/RadeonOpenCompute/ROCm/issues/1212 was resolved with rocm 3.9
