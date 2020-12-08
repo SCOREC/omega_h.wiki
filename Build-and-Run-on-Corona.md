@@ -99,7 +99,11 @@ https://github.com/LoicMarechal/libMeshb
 
 Installation requires Cmake and a C (and Fortran) compiler.  
 
-After installing `libmeshb`, append the path to the `libmeshb` install directory to your `CMAKE_PREFIX_PATH` and rebuild Omega_h with `-DOmega_h_USE_libMeshb=on` passed to `cmake`.
+After installing `libmeshb`:
+
+- append the path to the `libmeshb` install directory to your `CMAKE_PREFIX_PATH`,
+- checkout the `run_ugawg_delta` branch, and 
+- rebuild Omega_h with `-DOmega_h_USE_libMeshb=on` passed to `cmake`.
 
 Clone the repo with the fun3d delta case.  The repo is 527MB.
 
