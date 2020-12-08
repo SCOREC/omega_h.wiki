@@ -138,6 +138,10 @@ cd /path/to/run/dir
 ./runDeltaProf.sh
 ```
 
+This should produce `rocProf.json` which can be viewed in a Chome based browser following the instructions here:
+
+https://aras-p.info/blog/2017/01/23/Chrome-Tracing-as-Profiler-Frontend/
+
 
 
 
