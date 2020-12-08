@@ -38,7 +38,10 @@ libmeshb=/gpfs/alpine/phy122/scratch/cwsmith/build-libmeshb-gcc7-summit/install
 export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:$libmeshb
 ```
 
+Build
+
 ```
+source envSummitGcc7Cuda10.sh
 mkdir build-omegah-gcc7cuda10-summit
 cd $_
 
