@@ -89,6 +89,58 @@ As of [790805](https://github.com/SCOREC/omega_h/tree/790805860d9db0c86327d25b82
 Aborted (core dumped)
 ```
 
+## profiling
+
+Clone the repo with the fun3d delta case.  The repo is 527MB.
+
+```
+module load git-lsf
+git lsf install
+git clone git@github.com:UGAWG/parallel-adapt-results.git
+```
+
+Create a file named `rocProf.txt` with the following contents:
+
+```
+pmc : Wavefronts VALUInsts SALUInsts SFetchInsts
+# Perf counters group 2
+pmc : TCC_HIT[0], TCC_MISS[0]
+# Filter by dispatches range, GPU index and kernel names
+# supported range formats: "3:9", "3:", "3"
+gpu : 0
+```
+
+Create a file named `runDeltaProf.sh` with the following contents; edit the paths for `bin` and `delta`.
+
+```
+#!/bin/bash -ex
+bin=/path/to/omegah/build/directory
+delta=/path/to/parallel-adapt/delta-wing/fun3d-fv-lp2
+mesh=$delta/delta50k.meshb
+mach=$delta/delta50k-mach.solb 
+prof="rocprof --hip-trace -i rocProf.txt"
+$prof $bin/ugawg_hsc $mesh $mach $delta/delta50k-metric.solb 50k &> 50k.log
+#uncomment the following line to run a larger case
+#$prof $bin/ugawg_hsc $mesh $mach $delta/scaled-metric/delta500k-metric.solb 500k &> 500k.log
+```
+
+Make it executable:
+
+```
+chmod +x runDeltaProf.sh
+```
+
+Allocate an mi60 node and run:
+
+```
+salloc -N 1 -p mi60 -t 30
+cd /path/to/run/dir
+./runDeltaProf.sh
+```
+
+
+
+
 ## resolved issues
 
 https://github.com/RadeonOpenCompute/ROCm/issues/1212 was resolved with rocm 3.9
