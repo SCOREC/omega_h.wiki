@@ -56,7 +56,7 @@ cmake $srcpath \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_HIP=ON \
   -DOmega_h_USE_Kokkos=OFF \
-  -DCMAKE_CXX_FLAGS="--amdgpu-target=gfx906" \
+  -DCMAKE_CXX_FLAGS="-O2 --amdgpu-target=gfx906" \
   -DHIP_PATH=${rocm}/hip \
   -DOmega_h_USE_MPI=OFF \
   -DCMAKE_CXX_COMPILER=hipcc \
