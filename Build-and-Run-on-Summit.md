@@ -60,7 +60,7 @@ make -j ugawg_hsc
 
 ### Run using nvidia-nsight
 
-Create a file named `runDeltaProf.sh` with the following contents; edit the paths for `bin` and `delta`.
+Create a file named `runDeltaProf.sh` with the following contents.  Edit the path passed to the `source` command and the paths for the `bin` and `delta` variables.
 
 ```
 #!/bin/bash -x
@@ -103,7 +103,7 @@ https://developer.nvidia.com/nsight-systems
 
 ### Run using --osh-time
 
-Create a file named `runDeltaOshTime.sh` with the following contents; edit the paths for `bin` and `delta`.
+Create a file named `runDeltaOshTime.sh` with the following contents.  Edit the path passed to the `source` command and the paths for the `bin` and `delta` variables.
 
 ```
 #!/bin/bash -x
