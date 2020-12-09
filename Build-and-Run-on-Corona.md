@@ -89,7 +89,7 @@ As of [790805](https://github.com/SCOREC/omega_h/tree/790805860d9db0c86327d25b82
 Aborted (core dumped)
 ```
 
-## profiling
+## Profiling
 
 To run the fun3d delta case omega_h needs to rebuilt with `libmeshb` support.
 
@@ -112,6 +112,8 @@ module load git-lsf
 git lsf install
 git clone git@github.com:UGAWG/parallel-adapt-results.git
 ```
+
+### Using rocProf
 
 Create a file named `rocProf.txt` with the following contents:
 
@@ -156,8 +158,47 @@ This should produce `rocProf.json` which can be viewed in a Chome based browser 
 
 https://aras-p.info/blog/2017/01/23/Chrome-Tracing-as-Profiler-Frontend/
 
+### Using --osh-time
 
+Create a file named `runDeltaOshTime.sh` with the following contents; edit the paths for `bin` and `delta`.
 
+```
+#!/bin/bash
+bin=/path/to/omegah/build/directory
+delta=/path/to/parallel-adapt/delta-wing/fun3d-fv-lp2
+mesh=$delta/delta50k.meshb
+mach=$delta/delta50k-mach.solb 
+for case in 50k 500k; do
+  metric=$delta/scaled-metric/delta${case}-metric.solb
+  [ "$case" == "50k" ] && metric=$delta/delta${case}-metric.solb
+  for opt in time pool timePool; do
+    arg=""
+    [ "$opt" == "time" ] && arg="--osh-time" && export HIP_LAUNCH_BLOCKING=1
+    [ "$opt" == "pool" ] && arg="--osh-pool" && unset HIP_LAUNCH_BLOCKING
+    [ "$opt" == "timePool" ] && arg="--osh-time --osh-pool" && export HIP_LAUNCH_BLOCKING=1 
+    echo $case $arg
+    $bin/ugawg_hsc $arg $mesh $mach $metric $case &> ${case}-${opt}.log
+  done
+done
+```
+
+Make it executable:
+
+```
+chmod +x runDeltaOshTime.sh
+```
+
+Allocate an mi60 node and run:
+
+```
+salloc -N 1 -p mi60 -t 30
+cd /path/to/run/dir
+./runDeltaOshTime.sh
+```
+
+Appended to the end of the runs using `--osh-time` will be a top-down and bottom-up tree of functions sorted by time in descending order.
+
+The `--osh-pool` argument enables use of an internal memory pool instead of device runtime allocation calls.
 
 ## resolved issues
 
