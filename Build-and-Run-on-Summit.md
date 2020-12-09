@@ -58,7 +58,7 @@ cmake /path/to/omegah/source \
 make -j ugawg_hsc
 ```
 
-### Run
+### Run using nvidia-nsight
 
 Create a file named `runDeltaProf.sh` with the following contents; edit the paths for `bin` and `delta`.
 
@@ -75,13 +75,13 @@ Create a file named `runDeltaProf.sh` with the following contents; edit the path
 source /path/to/envSummitGcc7Cuda10.sh
 module load nsight-systems
 bin=/path/to/build-omegah-gcc7cuda10-summit/src
-dir=/path/to/parallel-adapt-results/delta-wing/fun3d-fv-lp2
-mesh=$dir/delta50k.meshb
-mach=$dir/delta50k-mach.solb 
+delta=/path/to/parallel-adapt-results/delta-wing/fun3d-fv-lp2
+mesh=$delta/delta50k.meshb
+mach=$delta/delta50k-mach.solb 
 run="jsrun -n 1 -a 1 -c 1 -g 1 nsys profile --stats=true" 
-$run -o delta50k_cuda10 $bin/ugawg_hsc $mesh $mach $dir/delta50k-metric.solb 50k &> 50k.log
+$run -o delta50k_cuda10 $bin/ugawg_hsc $mesh $mach $delta/delta50k-metric.solb 50k &> 50k.log
 #uncomment the following to run a larger case
-#$run -o delta500k_cuda10 $bin/ugawg_hsc $mesh $mach $dir/scaled-metric/delta500k-metric.solb 500k &> 500k.log
+#$run -o delta500k_cuda10 $bin/ugawg_hsc $mesh $mach $delta/scaled-metric/delta500k-metric.solb 500k &> 500k.log
 ```
 
 Make it executable:
@@ -101,8 +101,53 @@ This should produce `50k.qdrep` which can be viewed in the NVIDIA Nsight Systems
 https://developer.nvidia.com/nsight-systems
 
 
+### Run using --osh-time
 
+Create a file named `runDeltaOshTime.sh` with the following contents; edit the paths for `bin` and `delta`.
 
-## resolved issues
+```
+#!/bin/bash -x
+#BSUB -P <projectId>
+#BSUB -W 0:30
+#BSUB -nnodes 1
+#BSUB -alloc_flags "smt1"
+#BSUB -J delta
+#BSUB -o delta.%J
+#BSUB -e delta.%J
 
-https://github.com/RadeonOpenCompute/ROCm/issues/1212 was resolved with rocm 3.9
+source /path/to/envSummitGcc7Cuda10.sh
+module load nsight-systems
+bin=/path/to/build-omegah-gcc7cuda10-summit/src
+delta=/path/to/parallel-adapt-results/delta-wing/fun3d-fv-lp2
+mesh=$delta/delta50k.meshb
+mach=$delta/delta50k-mach.solb
+run="jsrun -n 1 -a 1 -c 1 -g 1"
+for case in 50k 500k; do
+  metric=$delta/scaled-metric/delta${case}-metric.solb
+  [ "$case" == "50k" ] && metric=$delta/delta${case}-metric.solb
+  for opt in time pool timePool; do
+    arg=""
+    [ "$opt" == "time" ] && arg="--osh-time" && export CUDA_LAUNCH_BLOCKING=1
+    [ "$opt" == "pool" ] && arg="--osh-pool" && unset CUDA_LAUNCH_BLOCKING
+    [ "$opt" == "timePool" ] && arg="--osh-time --osh-pool" && export CUDA_LAUNCH_BLOCKING=1 
+    echo $case $arg
+    $run $bin/ugawg_hsc $arg $mesh $mach $metric $case &> ${case}-${opt}.log
+  done
+done
+```
+
+Make it executable:
+
+```
+chmod +x runDeltaOshTime.sh
+```
+
+Submit the job:
+
+```
+bsub ./runDeltaOshTime.sh
+```
+
+Appended to the end of the runs using --osh-time will be a top-down and bottom-up tree of functions sorted by time in descending order.
+
+The --osh-pool argument enables use of an internal memory pool instead of device runtime allocation calls.
