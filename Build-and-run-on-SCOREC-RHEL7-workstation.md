@@ -62,7 +62,6 @@ Note, this assumes that the system has an NVIDIA Turing GPU; change `Omega_h_CUD
 cd $root
 git clone git@github.com:SCOREC/omega_h.git
 cd omega_h
-git checkout cws/kokkos3
 [ -d $oh ] && rm -rf ${oh%%install}
 mkdir -p $oh 
 cd ${oh%%install}
