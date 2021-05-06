@@ -1,4 +1,4 @@
-The following was tested with https://github.com/SCOREC/omega_h/releases/tag/kokkos3100.
+The following was tested with [tag:kokkos3100](https://github.com/SCOREC/omega_h/releases/tag/kokkos3100).
 
 ## environment setup
 
