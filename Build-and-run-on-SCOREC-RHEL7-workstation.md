@@ -37,8 +37,7 @@ cmake ../omega_h \
   -DOmega_h_USE_CUDA=on \
   -DOmega_h_CUDA_ARCH=75 \
   -DOmega_h_USE_MPI=on  \
-  -DBUILD_SHARED_LIBS=ON \
-  -DMPI_HOME=$MPICH_ROOT
+  -DBUILD_SHARED_LIBS=ON
 make VERBOSE=1 -j8 install
 ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
 ```
