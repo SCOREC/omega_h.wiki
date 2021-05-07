@@ -1,4 +1,50 @@
-## With Kokkos Enabled
+## With CUDA Enabled and Kokkos Disabled
+
+The following was tested with [tag:kokkos3100](https://github.com/SCOREC/omega_h/releases/tag/kokkos3100).
+
+The following instructions assume that the environment variable `root` is set to the directory where all the source code and builds will be located.
+
+### Environment setup
+
+First, `cd` into the directory you will use as `root` (see comment above).
+
+```
+cd /path/to/the/directory/you/picked/for/root
+```
+
+Then, run the following commands to setup your environment:
+
+```
+module use /opt/scorec/spack/dev/lmod/linux-rhel7-x86_64/Core
+module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
+module load gcc/7.4.0-c5aaloy cuda/10.2
+module load mpich/3.3.1-bfezl2l
+module load cmake
+```
+
+### Omega_h
+
+Note, this assumes that the system has an NVIDIA Turing GPU; change `Omega_h_CUDA_ARCH=75` as needed (https://cmake.org/cmake/help/v3.20/prop_tgt/CUDA_ARCHITECTURES.html).
+
+```
+cd $root
+git clone git@github.com:SCOREC/omega_h.git
+mkdir build-gcc74-cuda-omegah
+cd $_
+cmake ../omega_h \
+  -DCMAKE_INSTALL_PREFIX=$PWD/install \
+  -DBUILD_TESTING=on  \
+  -DOmega_h_USE_CUDA=on \
+  -DOmega_h_CUDA_ARCH=75 \
+  -DOmega_h_USE_MPI=on  \
+  -DBUILD_SHARED_LIBS=ON \
+  -DMPI_HOME=$MPICH_ROOT
+make VERBOSE=1 -j8 install
+ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
+```
+
+
+## With CUDA and Kokkos Enabled 
 
 Kokkos 3.1.0, or newer, is required.
 
