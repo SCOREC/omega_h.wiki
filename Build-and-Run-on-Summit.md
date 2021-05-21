@@ -39,7 +39,7 @@ git clone git@github.com:UGAWG/parallel-adapt-results.git
 ```
 git clone git@github.com:SCOREC/omega_h.git
 cd omega_h
-git checkout run_ugawg_delta_cuda #or 
+git checkout run_ugawg_delta_cuda
 ```
 
 Create `envSummitGcc7Cuda10.sh` with the following contents:
