@@ -1,3 +1,5 @@
+This was last tested with the omegah fork https://github.com/joshia5/omega_h/tree/9ee7fbc702c2e4a9e3fb412c4d2263cd5419538c (based on https://github.com/SCOREC/omega_h/commit/d56a86ec97d860ff592d4ccc0bc55a26a2804c59).
+
 
 ## Profiling
 
