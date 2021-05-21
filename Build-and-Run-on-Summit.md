@@ -62,10 +62,11 @@ cmake /path/to/omegah/source \
 -DOmega_h_USE_MPI=on \
 -DOmega_h_USE_CUDA=on \
 -DOmega_h_USE_libMeshb=on \
--DCMAKE_CUDA_COMPILER=nvcc \
--DCMAKE_CUDA_HOST_COMPILER=g++ \
--DCMAKE_CUDA_ARCHITECTURES=70 \
--DBUILD_TESTING=ON
+-DCMAKE_CXX_COMPILER=g++ \
+-DOmega_h_CUDA_ARCH=70 \
+-DBUILD_TESTING=ON \
+-DBUILD_TESTING=on \
+-DMPIEXEC_EXECUTABLE=`which mpiexec`
 
 make -j ugawg_hsc
 ```
