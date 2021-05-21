@@ -11,6 +11,17 @@ https://github.com/LoicMarechal/libMeshb
 
 Installation requires Cmake and a C (and Fortran) compiler.  
 
+```
+module swap xl gcc/7.4.0
+module load cmake
+module load cuda/10.1.243
+git clone git@github.com:LoicMarechal/libMeshb.git
+mkdir build-libMeshb
+cd $_
+cmake ../libMeshb/ -DCMAKE_C_COMPILER=gcc -DCMAKE_Fortran_COMPILER=gfortran -DCMAKE_INSTALL_PREFIX=$PWD/install
+make install -j8
+```
+
 ### Download the input data
 
 Clone the repo with the fun3d delta case.  The repo is 527MB.
