@@ -27,8 +27,8 @@ make install -j8
 Clone the repo with the fun3d delta case.  The repo is 527MB.
 
 ```
-module load git-lsf
-git lsf install
+module load git-lfs
+git lfs install
 git clone git@github.com:UGAWG/parallel-adapt-results.git
 ```
 
