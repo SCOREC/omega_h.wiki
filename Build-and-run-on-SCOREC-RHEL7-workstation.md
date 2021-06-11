@@ -188,7 +188,7 @@ cmake ../omega_h \
   -DCMAKE_CXX_COMPILER=`which mpicxx` \
   -DKokkos_PREFIX=$kk/lib64/cmake
 make -j8 install
-ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
+ctest --output-on-failure -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
 
 ## omega without kokkos
 cd $root
@@ -205,7 +205,7 @@ cmake ../omega_h \
   -DOmega_h_USE_MPI=on \
   -DBUILD_TESTING=on
 make -j8 install
-ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
+ctest --output-on-failure -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
 
 ## omega with simmetrix on and cuda off
 cd $root
@@ -223,7 +223,7 @@ cmake ../omega_h \
   -DOmega_h_USE_SimModSuite=on \
   -DSIM_MPI=mpich3.3.1
 make -j8 install
-ctest
+ctest --output-on-failure
 
 set +x
 ```
