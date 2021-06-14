@@ -134,13 +134,15 @@ assumes a Turing 75 GPU exists and github access via ssh.
 ohRepo=$1
 ohBranch=$2
 [[ $# -ne 2 ]] && echo "Usage: $0 <omegah repo> <omegah branch>" && exit 1
+ohSrcDir=${ohRepo/\//_}_${ohBranch/\//_}
+echo $ohSrcDir
 
 export root=$PWD
 cd $root
 
 #fail right away if the repo or branch does not exist
 set -x
-git clone -b $ohBranch git@github.com:$ohRepo 
+git clone -b $ohBranch git@github.com:$ohRepo $ohSrcDir
 set +x
 
 export kk=$root/build-kokkos310/install
@@ -172,12 +174,11 @@ make -j8 install
 
 ## omega with kokkos
 cd $root
-cd omega_h
 bdir=$root/build-omegah-kokkosOn
 [ -d $bdir ] && rm -rf $bdir
 mkdir -p $bdir 
 cd $bdir
-cmake ../omega_h \
+cmake ../$ohSrcDir \
   -DCMAKE_INSTALL_PREFIX=$bdir/install \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_Kokkos=ON \
@@ -192,12 +193,11 @@ ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#iss
 
 ## omega without kokkos
 cd $root
-cd omega_h
 bdir=$root/build-omegah-kokkosOff
 [ -d $bdir ] && rm -rf $bdir
 mkdir -p $bdir 
 cd $bdir
-cmake ../omega_h \
+cmake ../$ohSrcDir \
   -DCMAKE_INSTALL_PREFIX=$bdir/install \
   -DBUILD_SHARED_LIBS=ON \
   -DOmega_h_USE_CUDA=on \
@@ -205,7 +205,7 @@ cmake ../omega_h \
   -DOmega_h_USE_MPI=on \
   -DBUILD_TESTING=on
 make -j8 install
-ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
+ctest -E warp_test_parallel
 
 ## omega with simmetrix on and cuda off
 cd $root
@@ -214,7 +214,7 @@ bdir=$root/build-omegah-kokkosOff-cudaOff-simOn
 [ -d $bdir ] && rm -rf $bdir
 mkdir -p $bdir 
 cd $bdir
-cmake ../omega_h \
+cmake ../$ohSrcDir \
   -DCMAKE_INSTALL_PREFIX=$bdir/install \
   -DBUILD_SHARED_LIBS=ON \
   -DOmega_h_USE_CUDA=OFF \
@@ -223,7 +223,7 @@ cmake ../omega_h \
   -DOmega_h_USE_SimModSuite=on \
   -DSIM_MPI=mpich3.3.1
 make -j8 install
-ctest
+ctest -E warp_test_parallel
 
 set +x
 ```
