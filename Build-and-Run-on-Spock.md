@@ -128,4 +128,29 @@ The `--osh-pool` argument enables use of an internal memory pool instead of devi
 
 ## resolved issues
 
-https://github.com/RadeonOpenCompute/ROCm/issues/1212 was resolved with rocm 3.9
+
+### Build Failure
+
+```
+[ 61%] Building CXX object src/CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o
+cd /ccs/home/cwsmith/develop/build-spock-hip/src && /sw/spock/spack-envs/views/rocm-4.1.0/bin/hipcc -D__HIP_PLATFORM_HCC__=1 -D__HIP_ROCclr__=1 -I/ccs/home/cwsmith/develop/omega_h/src -I/ccs/home/cwsmith/develop/build-spock-hip/src -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocthrust-4.1.0-k5lfiomzt7fsp2fo3sknnubnauh7it3y/rocthrust/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocthrust-4.1.0-k5lfiomzt7fsp2fo3sknnubnauh7it3y/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocprim-4.1.0-b3tfxw3s64xx36xezys5ptc46o2zmtkp/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocprim-4.1.0-b3tfxw3s64xx36xezys5ptc46o2zmtkp/rocprim/include -O2 --amdgpu-target=gfx908 -xhip --offload-arch=gfx900 --offload-arch=gfx906 --offload-arch=gfx908 -std=c++11 -MD -MT src/CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o -MF CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o.d -o CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o -c /ccs/home/cwsmith/develop/omega_h/src/unit_mesh.cpp
+Instruction does not dominate all uses!
+  %324 = extractvalue { i1, i64 } %322, 1
+  call void @llvm.amdgcn.end.cf.i64(i64 %324)
+Instruction does not dominate all uses!
+  %309 = extractvalue { i1, i64 } %307, 1
+  call void @llvm.amdgcn.end.cf.i64(i64 %309)
+in function _ZN6thrust11hip_rocprim14__parallel_for6kernelILj256ELj1ENS0_10for_each_fIN7Omega_h11IntIteratorENS_6detail16wrapped_functionIZ16test_swap3d_loopPNS4_7LibraryEEUliE_vEEEEiEEvT1_T2_
+fatal error: error in backend: Broken function found, compilation aborted!
+clang-12: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+clang version 12.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /sw/spock/spack-envs/views/rocm-4.1.0/llvm/bin
+clang-12: note: diagnostic msg: Error generating preprocessed source(s).
+make[2]: *** [src/CMakeFiles/unit_mesh.dir/build.make:76: src/CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o] Error 70
+make[2]: Leaving directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-hip'
+make[1]: *** [CMakeFiles/Makefile2:1072: src/CMakeFiles/unit_mesh.dir/all] Error 2
+make[1]: Leaving directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-hip'
+make: *** [Makefile:146: all] Error 2
+```
