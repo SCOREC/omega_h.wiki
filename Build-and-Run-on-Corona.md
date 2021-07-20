@@ -1,9 +1,7 @@
 ## Download
 
 ```
-git clone git@github.com:SCOREC/omega_h.git
-cd omega_h
-git checkout clang11_hip
+git clone -b clang11_hip git@github.com:SCOREC/omega_h.git
 ```
 
 Create `envCoronaRocm.sh` with the following contents:
