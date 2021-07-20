@@ -1,0 +1,131 @@
+Spock Reference: https://docs.olcf.ornl.gov/systems/spock_quick_start_guide.html
+
+## Download
+
+```
+git clone -b clang11_hip git@github.com:SCOREC/omega_h.git
+```
+
+Create `envSpockRocm.sh` with the following contents:
+
+```
+module load craype-accel-amd-gfx908
+module load PrgEnv-cray
+module load rocm
+module load cmake/3.20.2
+
+## HIP and ROCm env
+hipcc=`which hipcc`
+rocm=${hipcc%%bin/hipcc}
+export HIP_PATH=$rocm/hip
+export CMAKE_PREFIX_PATH=$rocm:$CMAKE_PREFIX_PATH
+
+## These must be set before running
+export MPIR_CVAR_GPU_EAGER_DEVICE_MEM=0
+export MPICH_GPU_SUPPORT_ENABLED=1
+```
+
+## Build for GPUs using hipcc
+
+
+```
+source envSpockRocm.sh
+mkdir build-omega-rocm39
+cd !$
+hipcc=`which hipcc`
+rocm=${hipcc%%bin/hipcc}
+srcpath=/path/to/omegah/source
+cmake $srcpath \
+  -DCMAKE_INSTALL_PREFIX=$PWD/install \
+  -DBUILD_SHARED_LIBS=OFF \
+  -DOmega_h_USE_HIP=ON \
+  -DOmega_h_USE_Kokkos=OFF \
+  -DCMAKE_CXX_FLAGS="-O2 --amdgpu-target=gfx906" \
+  -DHIP_PATH=${rocm}/hip \
+  -DOmega_h_USE_MPI=OFF \
+  -DCMAKE_CXX_COMPILER=hipcc \
+  -DOmega_h_CXX_WARNINGS=OFF \
+  -DBUILD_TESTING=ON
+
+make -j8
+```
+
+Run tests
+```
+ctest
+```
+
+## Profiling -- NOT TESTED
+
+See https://github.com/SCOREC/omega_h/wiki/Build-and-Run-on-Corona#profiling for
+more approaches to profiling.  Only the `--osh-time` method is discussed here.
+
+### Setup
+
+To run the fun3d delta case omega_h needs to rebuilt with `libmeshb` support.
+
+`libmeshb` is here:
+
+https://github.com/LoicMarechal/libMeshb
+
+Installation requires Cmake and a C (and Fortran) compiler.  
+
+After installing `libmeshb`:
+
+- append the path to the `libmeshb` install directory to your `CMAKE_PREFIX_PATH`,
+- checkout the `run_ugawg_delta` branch, and 
+- rebuild Omega_h with `-DOmega_h_USE_libMeshb=on` passed to `cmake`.
+
+Clone the repo with the fun3d delta case.  The repo is 527MB.
+
+```
+module load git-lsf
+git lsf install
+git clone git@github.com:UGAWG/parallel-adapt-results.git
+```
+
+### Using --osh-time
+
+Create a file named `runDeltaOshTime.sh` with the following contents; edit the paths for `bin` and `delta`.
+
+```
+#!/bin/bash
+bin=/path/to/omegah/build/directory
+delta=/path/to/parallel-adapt/delta-wing/fun3d-fv-lp2
+mesh=$delta/delta50k.meshb
+mach=$delta/delta50k-mach.solb 
+for case in 50k 500k; do
+  metric=$delta/scaled-metric/delta${case}-metric.solb
+  [ "$case" == "50k" ] && metric=$delta/delta${case}-metric.solb
+  for opt in time pool timePool; do
+    arg=""
+    [ "$opt" == "time" ] && arg="--osh-time" && export HIP_LAUNCH_BLOCKING=1
+    [ "$opt" == "pool" ] && arg="--osh-pool" && unset HIP_LAUNCH_BLOCKING
+    [ "$opt" == "timePool" ] && arg="--osh-time --osh-pool" && export HIP_LAUNCH_BLOCKING=1 
+    echo $case $arg
+    $bin/ugawg_hsc $arg $mesh $mach $metric $case &> ${case}-${opt}.log
+  done
+done
+```
+
+Make it executable:
+
+```
+chmod +x runDeltaOshTime.sh
+```
+
+Allocate a node and run:
+
+```
+salloc -N 1 -p mi60 -t 30
+cd /path/to/run/dir
+./runDeltaOshTime.sh
+```
+
+Appended to the end of the runs using `--osh-time` will be a top-down and bottom-up tree of functions sorted by time in descending order.
+
+The `--osh-pool` argument enables use of an internal memory pool instead of device runtime allocation calls.
+
+## resolved issues
+
+https://github.com/RadeonOpenCompute/ROCm/issues/1212 was resolved with rocm 3.9
