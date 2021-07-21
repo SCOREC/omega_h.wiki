@@ -13,7 +13,7 @@ Create `envSpockRocm.sh` with the following contents:
 ```
 module load craype-accel-amd-gfx908
 module load PrgEnv-cray
-module load rocm
+module load rocm/4.1.0
 module load cmake/3.20.2
 
 ## HIP and ROCm env
