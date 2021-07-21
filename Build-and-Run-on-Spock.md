@@ -64,6 +64,10 @@ ctest
 
 This is the same bug as seen in Cuda 11.2: https://github.com/SCOREC/omega_h/issues/14
 
+This regression has been fixed in Thrust 1.11.0.  See: 
+> #1337: Fix compile-time regression in transform_inclusive_scan and transform_exclusive_scan.
+in the release notes https://github.com/NVIDIA/thrust/releases/tag/1.11.0 .
+
 Building with the `rocm/4.2.0` module loaded results in the following compile error:
 
 ```
@@ -133,9 +137,7 @@ make: *** [Makefile:146: all] Error 2
 ~                                                      
 ```
 
-This appears to be a known issue with 4.2.0:
 
-https://github.com/RadeonOpenCompute/ROCm#issue-with-inputoutput-types-for-scan-algorithms-in-rocthrust
 
 The following code reproduces the error:
 
@@ -159,8 +161,9 @@ setup the environment as described above, using the rocm 4.2.0 module, then comp
 hipcc -O2 -std=c++11 -c scan.cpp -o scan.o
 ```
 
+The Rocm 4.2.0 release notes reference the drop of support for heterogeneous types here:
 
-
+https://github.com/RadeonOpenCompute/ROCm#issue-with-inputoutput-types-for-scan-algorithms-in-rocthrust
 
 ## unresolved issues
 
