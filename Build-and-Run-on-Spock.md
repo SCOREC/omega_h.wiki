@@ -60,7 +60,7 @@ ctest
 ## resolved/understood issues
 
 
-## Rocm 4.2.0 compilation error
+## Rocm 4.2.0 and Thrust 1.10.0 regression
 
 This is the same bug as seen in Cuda 11.2: https://github.com/SCOREC/omega_h/issues/14
 
