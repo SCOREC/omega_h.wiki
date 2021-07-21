@@ -3,7 +3,7 @@ Spock Reference: https://docs.olcf.ornl.gov/systems/spock_quick_start_guide.html
 ## Download
 
 ```
-git clone -b clang11_hip git@github.com:SCOREC/omega_h.git
+git clone -b clang12_rocm410 git@github.com:SCOREC/omega_h.git
 ```
 
 Create `envSpockRocm.sh` with the following contents:
@@ -40,7 +40,7 @@ cmake $srcpath \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_HIP=ON \
   -DOmega_h_USE_Kokkos=OFF \
-  -DCMAKE_CXX_FLAGS="-O2 --amdgpu-target=gfx906" \
+  -DCMAKE_CXX_FLAGS="-O2 --amdgpu-target=gfx908" \
   -DHIP_PATH=${rocm}/hip \
   -DOmega_h_USE_MPI=OFF \
   -DCMAKE_CXX_COMPILER=hipcc \
