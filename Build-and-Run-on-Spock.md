@@ -61,13 +61,19 @@ ctest
 
 ## bypassed issues
 
-### Build Failure
+### Compiler Failure
 
 The following commit:
 
 https://github.com/SCOREC/omega_h/commit/602e8a9ee528775a54353bc713b87141cbc91a13
 
-resolved the error below.
+resolved the compiler error below, but there are test failures. One test calling that function passes (run_unit_mesh) and two others fail (warp_test_serial,run_aniso_test).  There are no other test failures. 
+
+The test failures are the result of this assertion failing:
+
+https://github.com/SCOREC/omega_h/blob/602e8a9ee528775a54353bc713b87141cbc91a13/src/Omega_h_swap3d_loop.hpp#L77
+
+Adding a few debug prints indicates that `j==loop.size` for the failed assertions.
 
 
 With `HIPCC_VERBOSE=3`
@@ -114,3 +120,5 @@ The problematic function
 echo _ZN6thrust11hip_rocprim14__parallel_for6kernelILj256ELj1ENS0_10for_each_fIN7Omega_h11IntIteratorENS_6detail16wrapped_functionIZ16test_swap3d_loopPNS4_7LibraryEEUliE_vEEEEiEEvT1_T2_ | c++filt
 void thrust::hip_rocprim::__parallel_for::kernel<(unsigned int)256, (unsigned int)1, thrust::hip_rocprim::for_each_f<Omega_h::IntIterator, thrust::detail::wrapped_function<test_swap3d_loop(Omega_h::Library *)::[lambda(int) (instance 1)], void>>, int>(T3, T4)
 ```
+
+
