@@ -124,3 +124,37 @@ void thrust::hip_rocprim::__parallel_for::kernel<(unsigned int)256, (unsigned in
 ```
 
 
+return of the error:
+
+```
++ cd /ccs/home/cwsmith/develop/build-spock-hip2/src
++ /sw/spock/spack-envs/views/rocm-4.1.0/bin/hipcc -D__HIP_PLATFORM_HCC__=1 -D__HIP_ROCclr__=1 -I/ccs/home/cwsmith/develop/omega_h/src -I/ccs/home/cwsmith/develop/build-spock-hip2/src -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocthrust-4.1.0-k5lfiomzt7fsp2fo3sknnubnauh7it3y/rocthrust/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocthrust-4.1.0-k5lfiomzt7fsp2fo3sknnubnauh7it3y/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocprim-4.1.0-b3tfxw3s64xx36xezys5ptc46o2zmtkp/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocprim-4.1.0-b3tfxw3s64xx36xezys5ptc46o2zmtkp/rocprim/include -O2 --amdgpu-target=gfx908 -xhip --offload-arch=gfx908 -std=c++11 -MD -MT src/CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o -MF CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o.d -o CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o -c /ccs/home/cwsmith/develop/omega_h/src/unit_mesh.cpp
+HIP_PATH=/sw/spock/spack-envs/views/rocm-4.1.0//hip
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/sw/spock/spack-envs/views/rocm-4.1.0
+HIP_ROCCLR_HOME=/sw/spock/spack-envs/views/rocm-4.1.0//hip
+HIP_CLANG_PATH=/sw/spock/spack-envs/views/rocm-4.1.0/llvm/bin
+HIP_CLANG_INCLUDE_PATH=/autofs/nccs-svm1_sw/spock/spack-envs/views/rocm-4.1.0/llvm/lib/clang/12.0.0/include
+HIP_INCLUDE_PATH=/sw/spock/spack-envs/views/rocm-4.1.0//hip/include
+HIP_LIB_PATH=/sw/spock/spack-envs/views/rocm-4.1.0//hip/lib
+DEVICE_LIB_PATH=/sw/spock/spack-envs/views/rocm-4.1.0/amdgcn/bitcode
+hipcc-cmd: /sw/spock/spack-envs/views/rocm-4.1.0/llvm/bin/clang++ -D__HIP_ROCclr__ -std=c++11 -isystem /autofs/nccs-svm1_sw/spock/spack-envs/views/rocm-4.1.0/llvm/lib/clang/12.0.0/include/.. -isystem /sw/spock/spack-envs/views/rocm-4.1.0/include -D__HIP_ROCclr__ -isystem /sw/spock/spack-envs/views/rocm-4.1.0//hip/include --offload-arch=gfx908 --offload-arch=gfx908 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false -fhip-new-launch-api --rocm-path=/sw/spock/spack-envs/views/rocm-4.1.0  -D__HIP_PLATFORM_HCC__=1 -D__HIP_ROCclr__=1 -I/ccs/home/cwsmith/develop/omega_h/src -I/ccs/home/cwsmith/develop/build-spock-hip2/src -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocthrust-4.1.0-k5lfiomzt7fsp2fo3sknnubnauh7it3y/rocthrust/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocthrust-4.1.0-k5lfiomzt7fsp2fo3sknnubnauh7it3y/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocprim-4.1.0-b3tfxw3s64xx36xezys5ptc46o2zmtkp/include -isystem /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/rocprim-4.1.0-b3tfxw3s64xx36xezys5ptc46o2zmtkp/rocprim/include -O2 -xhip -std=c++11 -MD -MT src/CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o -MF CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o.d -o CMakeFiles/unit_mesh.dir/unit_mesh.cpp.o -c -x hip /ccs/home/cwsmith/develop/omega_h/src/unit_mesh.cpp
+Instruction does not dominate all uses!
+  %337 = extractvalue { i1, i64 } %335, 1
+  call void @llvm.amdgcn.end.cf.i64(i64 %337)
+Instruction does not dominate all uses!
+  %328 = extractvalue { i1, i64 } %326, 1
+  call void @llvm.amdgcn.end.cf.i64(i64 %328)
+in function _ZN6thrust11hip_rocprim14__parallel_for6kernelILj256ELj1ENS0_10for_each_fIN7Omega_h11IntIteratorENS_6detail16wrapped_functionIZ16test_swap3d_loopPNS4_7LibraryEEUliE_vEEEEiEEvT1_T2_
+fatal error: error in backend: Broken function found, compilation aborted!
+clang-12: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+clang version 12.0.0
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /sw/spock/spack-envs/views/rocm-4.1.0/llvm/bin
+clang-12: note: diagnostic msg: Error generating preprocessed source(s).
+$ echo _ZN6thrust11hip_rocprim14__parallel_for6kernelILj256ELj1ENS0_10for_each_fIN7Omega_h11IntIteratorENS_6detail16wrapped_functionIZ16test_swap3d_loopPNS4_7LibraryEEUliE_vEEEEiEEvT1_T2_ | c++filt 
+void thrust::hip_rocprim::__parallel_for::kernel<(unsigned int)256, (unsigned int)1, thrust::hip_rocprim::for_each_f<Omega_h::IntIterator, thrust::detail::wrapped_function<test_swap3d_loop(Omega_h::Library *)::[lambda(int) (instance 1)], void>>, int>(T3, T4)
+```
