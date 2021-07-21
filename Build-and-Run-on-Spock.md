@@ -233,3 +233,25 @@ make: *** [Makefile:146: all] Error 2
 This appears to be a known issue with 4.2.0:
 
 https://github.com/RadeonOpenCompute/ROCm#issue-with-inputoutput-types-for-scan-algorithms-in-rocthrust
+
+The following code reproduces the error:
+
+```
+#include <thrust/transform_scan.h>
+int main() {
+  int data[6] = {1, 0, 2, 2, 1, 3}; 
+  double ldata[6] = {1, 0, 2, 2, 1, 3}; 
+  thrust::identity<int> unary_op; //does not compile
+  //thrust::negate<int> unary_op; //compiles
+  thrust::plus<int> binary_op;
+  thrust::transform_inclusive_scan(thrust::device, data, data + 6, ldata, unary_op, binary_op); // in-place scan
+  // data is now {-1, -1, -3, -5, -6, -9}}
+}
+```
+
+setup the environment as described above, using the rocm 4.2.0 module, then compile with:
+
+
+```
+hipcc -O2 -std=c++11 -c scan.cpp -o scan.o
+```
