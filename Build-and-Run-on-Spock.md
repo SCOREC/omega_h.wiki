@@ -126,7 +126,7 @@ Appended to the end of the runs using `--osh-time` will be a top-down and bottom
 
 The `--osh-pool` argument enables use of an internal memory pool instead of device runtime allocation calls.
 
-## resolved issues
+## unresolved issues
 
 
 ### Build Failure
