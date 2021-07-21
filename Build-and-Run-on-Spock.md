@@ -165,6 +165,10 @@ The Rocm 4.2.0 release notes reference the drop of support for heterogeneous typ
 
 https://github.com/RadeonOpenCompute/ROCm#issue-with-inputoutput-types-for-scan-algorithms-in-rocthrust
 
+Fixed one of the thrust errors here:
+
+https://github.com/SCOREC/omega_h/commit/c31488bc24524a2328f803a0062159c2b1d060e5
+
 ## unresolved issues
 
 ### Compiler Failure
