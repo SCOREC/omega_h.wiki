@@ -1,5 +1,7 @@
 Spock Reference: https://docs.olcf.ornl.gov/systems/spock_quick_start_guide.html
 
+CMake and RoCM: https://rocmdocs.amd.com/en/latest/Installation_Guide/Using-CMake-with-AMD-ROCm.html
+
 ## Download
 
 ```
