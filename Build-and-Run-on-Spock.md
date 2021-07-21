@@ -59,8 +59,12 @@ ctest
 
 ## unresolved issues
 
+## bypassed issues
 
 ### Build Failure
+
+The following commit:
+
 
 With `HIPCC_VERBOSE=3`
 
