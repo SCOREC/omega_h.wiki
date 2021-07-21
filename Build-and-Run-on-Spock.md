@@ -30,7 +30,7 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 
 ```
 source envSpockRocm.sh
-mkdir build-omega-rocm39
+mkdir build-omega-rocm41
 cd !$
 hipcc=`which hipcc`
 rocm=${hipcc%%bin/hipcc}
