@@ -229,3 +229,7 @@ make[1]: Leaving directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-
 make: *** [Makefile:146: all] Error 2
 ~                                                      
 ```
+
+This appears to be a known issue with 4.2.0:
+
+https://github.com/RadeonOpenCompute/ROCm#issue-with-inputoutput-types-for-scan-algorithms-in-rocthrust
