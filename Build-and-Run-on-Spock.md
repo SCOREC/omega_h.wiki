@@ -65,6 +65,10 @@ ctest
 
 The following commit:
 
+https://github.com/SCOREC/omega_h/commit/602e8a9ee528775a54353bc713b87141cbc91a13
+
+resolved the error below.
+
 
 With `HIPCC_VERBOSE=3`
 
