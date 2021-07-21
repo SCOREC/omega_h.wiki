@@ -158,3 +158,74 @@ clang-12: note: diagnostic msg: Error generating preprocessed source(s).
 $ echo _ZN6thrust11hip_rocprim14__parallel_for6kernelILj256ELj1ENS0_10for_each_fIN7Omega_h11IntIteratorENS_6detail16wrapped_functionIZ16test_swap3d_loopPNS4_7LibraryEEUliE_vEEEEiEEvT1_T2_ | c++filt 
 void thrust::hip_rocprim::__parallel_for::kernel<(unsigned int)256, (unsigned int)1, thrust::hip_rocprim::for_each_f<Omega_h::IntIterator, thrust::detail::wrapped_function<test_swap3d_loop(Omega_h::Library *)::[lambda(int) (instance 1)], void>>, int>(T3, T4)
 ```
+
+## Rocm 4.2.0 compilation error
+
+Building with the `rocm/4.2.0` module loaded results in the following compile error:
+
+```
+/autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/cmake-3.20.2-72d3n4vvyfrzgxvj5gzq7lbjuogy6bul/bin/cmake -S/ccs/home/cwsmith/develop/omega_h -B/ccs/home/cwsmith/develop/build-spock-rocm420 --check-build-system CMakeFiles/Makefile.cmake 0
+/autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/cmake-3.20.2-72d3n4vvyfrzgxvj5gzq7lbjuogy6bul/bin/cmake -E cmake_progress_start /ccs/home/cwsmith/develop/build-spock-rocm420/CMakeFiles /ccs/home/cwsmith/develop/build-spock-rocm420//CMakeFiles/progress.marks
+make  -f CMakeFiles/Makefile2 all 
+make[1]: Entering directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-rocm420'
+make  -f src/CMakeFiles/omega_h.dir/build.make src/CMakeFiles/omega_h.dir/depend
+make[2]: Entering directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-rocm420'
+cd /ccs/home/cwsmith/develop/build-spock-rocm420 && /autofs/nccs-svm1_sw/spock/spack-envs/base/opt/linux-sles15-x86_64/gcc-7.5.0/cmake-3.20.2-72d3n4vvyfrzgxvj5gzq7lbjuogy6bul/bin/cmake -E cmake_depends "Unix Makefiles" /ccs/home/cwsmith/develop/omega_h /ccs/home/cwsmith/develop/omega_h/src /ccs/home/cwsmith/develop/build-spock-rocm420 /ccs/home/cwsmith/develop/build-spock-rocm420/src /ccs/home/cwsmith/develop/build-spock-rocm420/src/CMakeFiles/omega_h.dir/DependInfo.cmake --color=
+Dependencies file "src/CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o.d" is newer than depends file "/ccs/home/cwsmith/develop/build-spock-rocm420/src/CMakeFiles/omega_h.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target omega_h
+make[2]: Leaving directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-rocm420'
+make  -f src/CMakeFiles/omega_h.dir/build.make src/CMakeFiles/omega_h.dir/build
+make[2]: Entering directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-rocm420'
+[  1%] Building CXX object src/CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o
+cd /ccs/home/cwsmith/develop/build-spock-rocm420/src && /sw/spock/spack-envs/views/rocm-4.2.0/bin/hipcc  -I/ccs/home/cwsmith/develop/omega_h/src -I/ccs/home/cwsmith/develop/build-spock-rocm420/src -I/ccs/home/cwsmith/develop/omega_h/tpl -O2 -std=c++11 -MD -MT src/CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o -MF CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o.d -o CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o -c /ccs/home/cwsmith/develop/omega_h/src/Omega_h_int_scan.cpp
+HIP_PATH=/sw/spock/spack-envs/views/rocm-4.2.0//hip
+HIP_PLATFORM=amd
+HIP_COMPILER=clang
+HIP_RUNTIME=rocclr
+ROCM_PATH=/sw/spock/spack-envs/views/rocm-4.2.0
+HIP_ROCCLR_HOME=/sw/spock/spack-envs/views/rocm-4.2.0//hip
+HIP_CLANG_PATH=/sw/spock/spack-envs/views/rocm-4.2.0/llvm/bin
+HIP_CLANG_INCLUDE_PATH=/autofs/nccs-svm1_sw/spock/spack-envs/views/rocm-4.2.0/llvm/lib/clang/12.0.0/include
+HIP_INCLUDE_PATH=/sw/spock/spack-envs/views/rocm-4.2.0//hip/include
+HIP_LIB_PATH=/sw/spock/spack-envs/views/rocm-4.2.0//hip/lib
+DEVICE_LIB_PATH=/sw/spock/spack-envs/views/rocm-4.2.0/amdgcn/bitcode
+hipcc-cmd: "/sw/spock/spack-envs/views/rocm-4.2.0/llvm/bin/clang"  -std=c++11 -isystem "/autofs/nccs-svm1_sw/spock/spack-envs/views/rocm-4.2.0/llvm/lib/clang/12.0.0/include/.." -isystem /sw/spock/spack-envs/views/rocm-4.2.0/include -isystem "/sw/spock/spack-envs/views/rocm-4.2.0//hip/include" --offload-arch=gfx908 -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false -fhip-new-launch-api --rocm-path=/sw/spock/spack-envs/views/rocm-4.2.0  -I/ccs/home/cwsmith/develop/omega_h/src -I/ccs/home/cwsmith/develop/build-spock-rocm420/src -I/ccs/home/cwsmith/develop/omega_h/tpl -O2 -std=c++11 -MD -MT src/CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o -MF CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o.d -o CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o -c -x hip /ccs/home/cwsmith/develop/omega_h/src/Omega_h_int_scan.cpp
+In file included from /ccs/home/cwsmith/develop/omega_h/src/Omega_h_int_scan.cpp:6:
+In file included from /ccs/home/cwsmith/develop/omega_h/src/Omega_h_scan.hpp:17:
+In file included from /ccs/home/cwsmith/develop/omega_h/src/Omega_h_reduce.hpp:16:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/transform_reduce.h:197:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/detail/transform_reduce.inl:25:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/detail/generic/transform_reduce.h:52:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/detail/generic/transform_reduce.inl:19:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/reduce.h:784:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/detail/reduce.inl:26:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/detail/generic/reduce_by_key.h:88:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/detail/generic/reduce_by_key.inl:35:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/scan.h:1563:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/detail/scan.inl:29:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/detail/adl/scan_by_key.h:44:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/hip/detail/scan_by_key.h:36:
+In file included from /sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/hip/execution_policy.h:62:
+/sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/hip/detail/transform_scan.h:67:87: error: type alias redefinition with different types ('typename thrust::detail::eval_if<thrust::detail::has_result_type<identity<int>>::value, thrust::detail::result_type<identity<int>>, thrust::detail::eval_if<thrust::detail::is_output_iterator<int *>::value, iterator_value<int *>, iterator_value<int *>>>::type' (aka 'int') vs 'typename std::result_of<identity<int> (input_type)>::type' (aka 'const int &'))
+                                                     iterator_value<OutputIt>>>::type result_type;
+                                                                                      ^   
+/sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/detail/transform_scan.inl:47:10: note: in instantiation of function template specialization 'thrust::hip_rocprim::transform_inclusive_scan<thrust::hip_rocprim::par_t, int *, int *, thrust::identity<int>, thrust::maximum<int>>' requested here
+  return transform_inclusive_scan(thrust::detail::derived_cast(thrust::detail::strip_const(exec)), first, last, result, unary_op, binary_op);
+         ^   
+/ccs/home/cwsmith/develop/omega_h/src/Omega_h_scan.hpp:79:18: note: in instantiation of function template specialization 'thrust::transform_inclusive_scan<thrust::hip_rocprim::par_t, int *, int *, thrust::identity<int>, thrust::maximum<int>>' requested here
+  return thrust::transform_inclusive_scan(thrust::device, first, last, result,
+                 ^   
+/ccs/home/cwsmith/develop/omega_h/src/Omega_h_int_scan.cpp:32:3: note: in instantiation of function template specialization 'Omega_h::transform_inclusive_scan<int *, int *, Omega_h::maximum<int>, Omega_h::identity<int>>' requested here
+  transform_inclusive_scan(first, last, result, op, std::move(transform));
+  ^
+/sw/spock/spack-envs/views/rocm-4.2.0/include/thrust/system/hip/detail/transform_scan.h:58:9: note: previous definition is here
+  using result_type = typename std::result_of<TransformOp(input_type)>::type;
+        ^   
+1 error generated when compiling for gfx908.
+make[2]: *** [src/CMakeFiles/omega_h.dir/build.make:804: src/CMakeFiles/omega_h.dir/Omega_h_int_scan.cpp.o] Error 1
+make[2]: Leaving directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-rocm420'
+make[1]: *** [CMakeFiles/Makefile2:1494: src/CMakeFiles/omega_h.dir/all] Error 2
+make[1]: Leaving directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-rocm420'
+make: *** [Makefile:146: all] Error 2
+~                                                      
+```
