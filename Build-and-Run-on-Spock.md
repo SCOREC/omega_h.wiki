@@ -59,8 +59,6 @@ ctest
 
 ## unresolved issues
 
-## bypassed issues
-
 ### Compiler Failure
 
 The following commit:
@@ -74,6 +72,10 @@ The test failures are the result of this assertion failing:
 https://github.com/SCOREC/omega_h/blob/602e8a9ee528775a54353bc713b87141cbc91a13/src/Omega_h_swap3d_loop.hpp#L77
 
 Adding a few debug prints indicates that `j==loop.size` for the failed assertions.
+
+ID10T error... here is the fix: https://github.com/SCOREC/omega_h/commit/12b559e96250f3021fe054d67038b70da2eb07ff
+
+which results in the compiler error appearing again.
 
 
 With `HIPCC_VERBOSE=3`
