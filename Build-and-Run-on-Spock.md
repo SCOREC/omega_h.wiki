@@ -255,3 +255,5 @@ setup the environment as described above, using the rocm 4.2.0 module, then comp
 ```
 hipcc -O2 -std=c++11 -c scan.cpp -o scan.o
 ```
+
+This is the same bug as seen in Cuda 11.2: https://github.com/SCOREC/omega_h/issues/14
