@@ -154,3 +154,10 @@ make[1]: *** [CMakeFiles/Makefile2:1072: src/CMakeFiles/unit_mesh.dir/all] Error
 make[1]: Leaving directory '/autofs/nccs-svm1_home1/cwsmith/develop/build-spock-hip'
 make: *** [Makefile:146: all] Error 2
 ```
+
+The problematic function
+
+```
+echo _ZN6thrust11hip_rocprim14__parallel_for6kernelILj256ELj1ENS0_10for_each_fIN7Omega_h11IntIteratorENS_6detail16wrapped_functionIZ16test_swap3d_loopPNS4_7LibraryEEUliE_vEEEEiEEvT1_T2_ | c++filt
+void thrust::hip_rocprim::__parallel_for::kernel<(unsigned int)256, (unsigned int)1, thrust::hip_rocprim::for_each_f<Omega_h::IntIterator, thrust::detail::wrapped_function<test_swap3d_loop(Omega_h::Library *)::[lambda(int) (instance 1)], void>>, int>(T3, T4)
+```
