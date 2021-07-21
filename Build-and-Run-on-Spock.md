@@ -33,7 +33,7 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 ```
 source envSpockRocm.sh
 mkdir build-omega-rocm41
-cd !$
+cd $_
 hipcc=`which hipcc`
 rocm=${hipcc%%bin/hipcc}
 srcpath=/path/to/omegah/source
