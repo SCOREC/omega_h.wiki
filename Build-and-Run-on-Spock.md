@@ -62,7 +62,7 @@ ctest
 
 ## Rocm 4.3.0 and Thrust compilation failure
 
-See below for more details.
+See [below](https://github.com/SCOREC/omega_h/wiki/Build-and-Run-on-Spock#rocm-420-and-thrust-1100-regression) for more details.
 
 Environment:
 
