@@ -64,6 +64,42 @@ ctest
 
 See [below](https://github.com/SCOREC/omega_h/wiki/Build-and-Run-on-Spock#rocm-420-and-thrust-1100-regression) for more details.
 
+Code:
+
+```
+#include <thrust/transform_scan.h>
+
+template <typename T>
+struct simple_identity : public thrust::unary_function<T,T> {
+  __host__ __device__
+  T operator()(T x) {   
+    return x;
+  }
+};
+
+int main() {
+  int data_h[6] = {1, 0, 2, 2, 1, 3};
+  int ldata_h[6] = {1, 0, 2, 2, 1, 3};
+  int *data;
+  hipMalloc(&data, sizeof(int)*6);
+  hipMemcpyHtoD(data,data_h, sizeof(int)*6);
+  int *ldata;
+  hipMalloc(&ldata, sizeof(int)*6);
+  hipMemcpyHtoD(ldata,ldata_h, sizeof(int)*6);
+  simple_identity<int> unary_op; //compiles
+  //thrust::identity<int> unary_op; //does not compile
+  //thrust::negate<int> unary_op; //compiles
+  thrust::plus<int> binary_op;
+  thrust::transform_inclusive_scan(thrust::device, data, data + 6, ldata, unary_op, binary_op); // in-place scan
+  hipMemcpyDtoH(ldata_h,ldata,sizeof(int)*6);
+  int gold[6] = {1, 1, 3, 5, 6, 9};
+  for(int i = 0; i < 6; i++) {
+    printf("%d %d\n", ldata_h[i], gold[i]);
+    assert(ldata_h[i]==gold[i]);
+  }
+}
+```
+
 Environment:
 
 ```
