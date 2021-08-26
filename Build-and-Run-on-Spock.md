@@ -86,8 +86,9 @@ int main() {
   int *ldata;
   hipMalloc(&ldata, sizeof(int)*6);
   hipMemcpyHtoD(ldata,ldata_h, sizeof(int)*6);
-  simple_identity<int> unary_op; //compiles
-  //thrust::identity<int> unary_op; //does not compile
+
+  //simple_identity<int> unary_op; //compiles
+  thrust::identity<int> unary_op; //does not compile
   //thrust::negate<int> unary_op; //compiles
   thrust::plus<int> binary_op;
   thrust::transform_inclusive_scan(thrust::device, data, data + 6, ldata, unary_op, binary_op); // in-place scan
@@ -120,7 +121,7 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 Compile
 
 ```
-hipcc -O2 -std=c++11 -c scan.cpp -o scanOrig430.o
+hipcc -O2 -std=c++11 scan.cpp -o scan430
 ```
 
 results in
