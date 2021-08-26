@@ -62,9 +62,9 @@ ctest
 
 ## Rocm 4.3.0 and Thrust compilation failure
 
-See [below](https://github.com/SCOREC/omega_h/wiki/Build-and-Run-on-Spock#rocm-420-and-thrust-1100-regression) for more details.
+See [below](https://github.com/SCOREC/omega_h/wiki/Build-and-Run-on-Spock#rocm-420-and-thrust-1100-regression) for a few more details.
 
-Code:
+Code `scan.cpp`:
 
 ```
 #include <thrust/transform_scan.h>
