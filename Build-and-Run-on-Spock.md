@@ -57,8 +57,6 @@ Run tests
 ctest
 ```
 
-## resolved/understood issues
-
 
 ## Rocm 4.3.0 and Thrust compilation failure
 
