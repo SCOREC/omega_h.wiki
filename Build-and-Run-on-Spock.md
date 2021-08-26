@@ -60,6 +60,72 @@ ctest
 ## resolved/understood issues
 
 
+## Rocm 4.3.0 and Thrust compilation failure
+
+See below for more details.
+
+Environment:
+
+```
+module load craype-accel-amd-gfx908
+module load PrgEnv-cray
+module load rocm/4.3.0
+
+## HIP and ROCm env
+hipcc=`which hipcc`
+rocm=${hipcc%%bin/hipcc}
+export HIP_PATH=$rocm/hip
+
+## These must be set before running
+export MPIR_CVAR_GPU_EAGER_DEVICE_MEM=0
+export MPICH_GPU_SUPPORT_ENABLED=1
+```
+
+Compile
+
+```
+hipcc -O2 -std=c++11 -c scan.cpp -o scanOrig430.o
+```
+
+results in
+
+```
+In file included from scanOrig.cpp:1:
+In file included from /opt/rocm-4.3.0/include/thrust/transform_scan.h:323:
+In file included from /opt/rocm-4.3.0/include/thrust/detail/transform_scan.inl:22:
+In file included from /opt/rocm-4.3.0/include/thrust/scan.h:1563:
+In file included from /opt/rocm-4.3.0/include/thrust/detail/scan.inl:28:
+In file included from /opt/rocm-4.3.0/include/thrust/system/detail/adl/scan.h:26:
+/opt/rocm-4.3.0/include/thrust/system/detail/sequential/scan.h:72:21: error: cannot assign to variable 'sum' with const-qualified type 'ValueType' (aka 'const int')
+      *result = sum = wrapped_binary_op(sum,*first);
+                ~~~ ^
+/opt/rocm-4.3.0/include/thrust/detail/scan.inl:63:10: note: in instantiation of function template specialization 'thrust::system::detail::sequential::inclusive_scan<thrust::detail::seq_t, thrust::hip_rocprim::transform_input_iterator_t<const int, int *, thrust::identity<int>>, double *, thrust::plus<int>>' requested here
+  return inclusive_scan(thrust::detail::derived_cast(thrust::detail::strip_const(exec)), first, last, result, binary_op);
+         ^
+/opt/rocm-4.3.0/include/thrust/system/hip/detail/scan.h:214:24: note: in instantiation of function template specialization 'thrust::inclusive_scan<thrust::detail::seq_t, thrust::hip_rocprim::transform_input_iterator_t<const int, int *, thrust::identity<int>>, double *, thrust::plus<int>>' requested here
+        return thrust::inclusive_scan( cvt_to_seq(derived_cast(policy)), input_it, input_it + num_items, result, scan_op );
+                       ^
+/opt/rocm-4.3.0/include/thrust/system/hip/detail/scan.h:190:10: note: in instantiation of member function 'thrust::hip_rocprim::inclusive_scan_n(execution_policy<thrust::hip_rocprim::par_t> &, thrust::hip_rocprim::transform_input_iterator_t<const int, int *, thrust::identity<int>>, long, double *, thrust::plus<int>)::workaround::seq' requested here
+  struct workaround
+         ^
+/opt/rocm-4.3.0/include/thrust/system/hip/detail/transform_scan.h:70:25: note: in instantiation of function template specialization 'thrust::hip_rocprim::inclusive_scan_n<thrust::hip_rocprim::par_t, thrust::hip_rocprim::transform_input_iterator_t<const int, int *, thrust::identity<int>>, long, double *, thrust::plus<int>>' requested here
+    return hip_rocprim::inclusive_scan_n(
+                        ^
+/opt/rocm-4.3.0/include/thrust/detail/transform_scan.inl:47:10: note: in instantiation of function template specialization 'thrust::hip_rocprim::transform_inclusive_scan<thrust::hip_rocprim::par_t, int *, double *, thrust::identity<int>, thrust::plus<int>>' requested here
+  return transform_inclusive_scan(thrust::detail::derived_cast(thrust::detail::strip_const(exec)), first, last, result, unary_op, binary_op);
+         ^
+scanOrig.cpp:8:11: note: in instantiation of function template specialization 'thrust::transform_inclusive_scan<thrust::hip_rocprim::par_t, int *, double *, thrust::identity<int>, thrust::plus<int>>' requested here
+  thrust::transform_inclusive_scan(thrust::device, data, data + 6, ldata, unary_op, binary_op); // in-place scan
+          ^
+/opt/rocm-4.3.0/include/thrust/system/detail/sequential/scan.h:67:15: note: variable 'sum' declared const here
+    ValueType sum = *first;
+    ~~~~~~~~~~^~~~~~~~~~~~
+1 error generated when compiling for gfx908.
+```
+
+
+
+
 ## Rocm 4.2.0 and Thrust 1.10.0 regression
 
 This is the same bug as seen in Cuda 11.2: https://github.com/SCOREC/omega_h/issues/14
