@@ -32,7 +32,7 @@ ctest
 
 ## Issues
 
-Building with `PrgEnv-nvidia/8.2.0` and the default `cuda/11.3` results in a hang during the compilation of `Omega_h_adj.cpp`.  Switching the cuda module to `cuda/11.1.1` or `cuda/11.0.3` results in the following compatability errors:
+Building with `PrgEnv-nvidia/8.2.0` (Nvidia HPC SDK 21.7) and the default `cuda/11.3` results in a hang during the compilation of `Omega_h_adj.cpp`.  Switching the cuda module to `cuda/11.1.1` or `cuda/11.0.3` results in the following compatability errors:
 
 ```
 In file included from /global/homes/c/cwsmith/omegahHackathon/omega_h/src/Omega_h_library.cpp:31:0:
