@@ -20,10 +20,30 @@ cmake ../omega_h \
   -DOmega_h_USE_Kokkos=off \
   -DOmega_h_USE_CUDA=on \
   -DOmega_h_CUDA_ARCH=80 \
-  -DOmega_h_USE_MPI=off \
+  -DOmega_h_USE_MPI=on \
   -DBUILD_TESTING=on \
-  -DCMAKE_CXX_COMPILER=CC
+  -DCMAKE_CXX_COMPILER=CC \
+  -DCMAKE_CUDA_FLAGS="-I$MPICH_DIR/include"
+
 ```
+To fix the following error:
+```
+In file included from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_comm.hpp:6,
+                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_cmdline.hpp:8,
+                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_compare.hpp:6,
+                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_adapt.hpp:7,
+                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_amr.hpp:4,
+                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_amr.cpp:1:
+/global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_mpi.h:35:10: fatal error: mpi.h: No such file or directory
+   35 | #include <mpi.h>
+```
+add:
+```
+-DCMAKE_CUDA_FLAGS="-I$MPICH_DIR/include"
+```
+
+as suggested [here](https://centers.hpc.mil/users/advancedTopics/Build_CUDA_src_with_MPI_when_mpih_not_found.html).
+
 
 ```
 make -j8
