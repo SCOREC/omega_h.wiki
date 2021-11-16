@@ -50,6 +50,8 @@ make -j8
 ctest
 ```
 
+For packages not using the Cray compiler wrappers (this is what omega_h does), [this NERSC page](https://docs.nersc.gov/development/build-tools/cmake/#mpi) suggests adding logic after `find_package(MPI)` to define an `foo-mpi` target. 
+
 ## Issues
 
 Building with `PrgEnv-nvidia/8.2.0` (Nvidia HPC SDK 21.7) and the default `cuda/11.3` results in a hang during the compilation of `Omega_h_adj.cpp`.  Switching the cuda module to `cuda/11.1.1` or `cuda/11.0.3` results in the following compatibility errors:
