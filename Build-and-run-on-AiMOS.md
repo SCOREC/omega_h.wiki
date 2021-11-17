@@ -48,5 +48,3 @@ cmake ../omega_h \
 make -j8 install
 ctest
 ```
-
-to build and run tests.
