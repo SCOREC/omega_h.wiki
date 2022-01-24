@@ -25,7 +25,7 @@ export CMAKE_PREFIX_PATH=$rocm:$CMAKE_PREFIX_PATH
 srcpath=/path/to/omegah/source
 source envCrusherRocm452.sh
 mkdir build-omega-rocm452
-cd !$
+cd $_
 hipcc=`which hipcc`
 rocm=${hipcc%%bin/hipcc}
 cmake $srcpath \
@@ -38,8 +38,7 @@ cmake $srcpath \
   -DOmega_h_USE_MPI=OFF \
   -DCMAKE_CXX_COMPILER=hipcc \
   -DOmega_h_CXX_WARNINGS=OFF \
-  -DBUILD_TESTING=ON \
-  -DOmega_h_USE_libMeshb=ON
+  -DBUILD_TESTING=ON
 
 make -j4
 ```
@@ -65,19 +64,34 @@ https://github.com/LoicMarechal/libMeshb
 
 Installation requires CMake and a C (and Fortran) compiler.  
 
-HERE
-
 ### Libmeshb install
 
+Note, the use of the `hipcc` compiler is required to avoid undefined symbol errors (`__cray_sset_detect`) when linking Omega_h executables.
+
 ```
-...
+module load PrgEnv-cray
+module load cmake/3.21.3
+module load craype-accel-amd-gfx90a
+module load rocm/4.5.2
+
+git clone https://github.com/LoicMarechal/libMeshb
+
+mkdir build-libmeshb
+cd $_
+
+cmake ../libMeshb/ \
+-DCMAKE_INSTALL_PREFIX=/gpfs/alpine/csc262/proj-shared/cwsmith/buildLibMesh/install \
+-DCMAKE_C_COMPILER=hipcc
+
+make -j2 install
 ```
 
-After installing `libmeshb`:
+### Rebuild Omega_h after installing `libmeshb`
 
 - append the path to the `libmeshb` install directory to your `CMAKE_PREFIX_PATH`,
-- checkout the `run_ugawg_delta` branch, and 
 - rebuild Omega_h with `-DOmega_h_USE_libMeshb=on` passed to `cmake`.
+
+### Download test data
 
 Clone the repo with the fun3d delta case.  The repo is 527MB.
 
@@ -87,52 +101,7 @@ git lfs install
 git clone git@github.com:UGAWG/parallel-adapt-results.git
 ```
 
-### Using rocProf
-
-Create a file named `rocProf.txt` with the following contents:
-
-```
-pmc : Wavefronts VALUInsts SALUInsts SFetchInsts
-# Perf counters group 2
-pmc : TCC_HIT[0], TCC_MISS[0]
-# Filter by dispatches range, GPU index and kernel names
-# supported range formats: "3:9", "3:", "3"
-gpu : 0
-```
-
-Create a file named `runDeltaProf.sh` with the following contents; edit the paths for `bin` and `delta`.
-
-```
-#!/bin/bash -ex
-bin=/path/to/omegah/build/directory
-delta=/path/to/parallel-adapt/delta-wing/fun3d-fv-lp2
-mesh=$delta/delta50k.meshb
-mach=$delta/delta50k-mach.solb 
-prof="rocprof --hip-trace -i rocProf.txt"
-$prof $bin/ugawg_hsc $mesh $mach $delta/delta50k-metric.solb 50k &> 50k.log
-#uncomment the following line to run a larger case
-#$prof $bin/ugawg_hsc $mesh $mach $delta/scaled-metric/delta500k-metric.solb 500k &> 500k.log
-```
-
-Make it executable:
-
-```
-chmod +x runDeltaProf.sh
-```
-
-Allocate an mi60 node and run:
-
-```
-salloc -N 1 -p mi60 -t 30
-cd /path/to/run/dir
-./runDeltaProf.sh
-```
-
-This should produce `rocProf.json` which can be viewed in a Chome based browser following the instructions here:
-
-https://aras-p.info/blog/2017/01/23/Chrome-Tracing-as-Profiler-Frontend/
-
-### Using --osh-time
+### Run
 
 Create a file named `runDeltaOshTime.sh` with the following contents; edit the paths for `bin` and `delta`.
 
@@ -145,7 +114,7 @@ mach=$delta/delta50k-mach.solb
 for case in 50k 500k; do
   metric=$delta/scaled-metric/delta${case}-metric.solb
   [ "$case" == "50k" ] && metric=$delta/delta${case}-metric.solb
-  for opt in time pool timePool; do
+  for opt in noTimePool time pool timePool; do
     arg=""
     [ "$opt" == "time" ] && arg="--osh-time" && export HIP_LAUNCH_BLOCKING=1
     [ "$opt" == "pool" ] && arg="--osh-pool" && unset HIP_LAUNCH_BLOCKING
@@ -162,10 +131,10 @@ Make it executable:
 chmod +x runDeltaOshTime.sh
 ```
 
-Allocate an mi60 node and run:
+Allocate a node and run:
 
 ```
-salloc -N 1 -p mi60 -t 30
+salloc -N 1 -t 10  -A CSC262
 cd /path/to/run/dir
 ./runDeltaOshTime.sh
 ```
@@ -173,7 +142,3 @@ cd /path/to/run/dir
 Appended to the end of the runs using `--osh-time` will be a top-down and bottom-up tree of functions sorted by time in descending order.
 
 The `--osh-pool` argument enables use of an internal memory pool instead of device runtime allocation calls.
-
-## resolved issues
-
-https://github.com/RadeonOpenCompute/ROCm/issues/1212 was resolved with rocm 3.9
