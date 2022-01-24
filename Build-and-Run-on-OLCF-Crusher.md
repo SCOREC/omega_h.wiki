@@ -37,7 +37,6 @@ cmake $srcpath \
   -DHIP_PATH=${rocm}/hip \
   -DOmega_h_USE_MPI=OFF \
   -DCMAKE_CXX_COMPILER=hipcc \
-  -DOmega_h_CXX_WARNINGS=OFF \
   -DBUILD_TESTING=ON
 
 make -j4
