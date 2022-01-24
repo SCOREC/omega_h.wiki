@@ -135,6 +135,7 @@ Allocate a node and run:
 
 ```
 salloc -N 1 -t 10  -A CSC262
+source /path/to/envCrusherRocm452.sh
 cd /path/to/run/dir
 ./runDeltaOshTime.sh
 ```
