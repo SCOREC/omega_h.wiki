@@ -79,7 +79,7 @@ mkdir build-libmeshb
 cd $_
 
 cmake ../libMeshb/ \
--DCMAKE_INSTALL_PREFIX=/gpfs/alpine/csc262/proj-shared/cwsmith/buildLibMesh/install \
+-DCMAKE_INSTALL_PREFIX=/path/to/buildLibMesh/install \
 -DCMAKE_C_COMPILER=hipcc
 
 make -j2 install
