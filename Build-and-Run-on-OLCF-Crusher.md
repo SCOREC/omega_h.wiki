@@ -119,7 +119,13 @@ for case in 50k 500k; do
     [ "$opt" == "pool" ] && arg="--osh-pool" && unset HIP_LAUNCH_BLOCKING
     [ "$opt" == "timePool" ] && arg="--osh-time --osh-pool" && export HIP_LAUNCH_BLOCKING=1 
     echo $case $arg
-    $bin/ugawg_hsc $arg $mesh $mach $metric $case &> ${case}-${opt}.log
+    set -x
+    # c64 is needed to allocate all the cpus for the jobstep
+    # map_cpu selects a core that is in the same numa domain as gpu 0 (48-55 or 112-119)
+    # gpu binding is not required as the code calls hipSetDevice(0)
+    # see https://docs.olcf.ornl.gov/_images/Crusher_Node_Diagram.jpg
+    srun -n1 -c64 --cpu-bind=verbose,map_cpu:48 --gpus-per-task=1 $bin/ugawg_hsc $arg $mesh $mach $metric $case &> ${case}-${opt}.log
+    set +x
   done
 done
 ```
@@ -133,7 +139,7 @@ chmod +x runDeltaOshTime.sh
 Allocate a node and run:
 
 ```
-salloc -N 1 -t 10  -A CSC262
+salloc -N 1 -t 10  -A <project>
 source /path/to/envCrusherRocm452.sh
 cd /path/to/run/dir
 ./runDeltaOshTime.sh
