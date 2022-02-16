@@ -40,3 +40,29 @@ cmake -S omega_h -B buildOmegah \
 cmake --build buildOmegah -j8
 ```
 
+## run cone-cone case
+
+```
+git clone git@github.com:UGAWG/adapt-benchmarks.git
+cd adapt-benchmarks/cone-cone
+../../buildOmegah/src/egads_lite_adapt_test --model cone-cone.step cone-cone.meshb out.meshb
+```
+
+### output 
+
+```
+reading in cone-cone.meshb
+computing metric tags
+limited gradation in 3 steps
+computing minimum quality
+reading in cone-cone.step
+allocating new context
+allocating new strings
+copying strings
+have new context
+CUDA Error: invalid argument, in '/space/cwsmith/testOmegahEgads/egadsliteCuda/lite/liteBase.c', line 373
+CUDA Error: invalid argument, in '/space/cwsmith/testOmegahEgads/egadsliteCuda/lite/liteBase.c', line 373
+ EGADS Error: Not a EGADS Lite file!
+assertion nbodies == 1 failed at /space/cwsmith/testOmegahEgads/omega_h/src/Omega_h_egads_lite.cpp +96
+Aborted (core dumped)
+```
