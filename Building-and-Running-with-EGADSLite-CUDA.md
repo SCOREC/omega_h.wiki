@@ -25,7 +25,7 @@ cmake --build buildEGLcuda --target install -j8
 ## build omega_h
 
 ```
-git clone -b cws/egadsLiteCuda git@github.com:SCOREC/omega_h.git
+git clone -b cws/coneConeEGLcuda git@github.com:SCOREC/omega_h.git
 cmake -S omega_h -B buildOmegah \
 -DCMAKE_INSTALL_PREFIX=$PWD/buildOmegah/install \
 -DCMAKE_PREFIX_PATH="$PWD/buildLibMeshb/install;$PWD/buildEGLcuda/install" \
