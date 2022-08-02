@@ -4,13 +4,13 @@
 git clone -b clang13_rocm452 git@github.com:SCOREC/omega_h.git
 ```
 
-Create `envCrusherRocm452.sh` with the following contents:
+Create `envCrusherRocm520.sh` with the following contents:
 
 ```
 module load PrgEnv-cray
-module load cmake/3.21.3
+module load cmake/3.23.2
 module load craype-accel-amd-gfx90a
-module load rocm/4.5.2
+module load rocm/5.2.0
 
 ## HIP and ROCm env
 hipcc=`which hipcc`
@@ -23,8 +23,8 @@ export CMAKE_PREFIX_PATH=$rocm:$CMAKE_PREFIX_PATH
 
 ```
 srcpath=/path/to/omegah/source
-source envCrusherRocm452.sh
-mkdir build-omega-rocm452
+source envCrusherRocm520.sh
+mkdir build-omega-rocm520
 cd $_
 hipcc=`which hipcc`
 rocm=${hipcc%%bin/hipcc}
@@ -47,8 +47,8 @@ Run tests
 ```
 salloc -N 1 -t 10  -A <ProjectId>
 # wait for node to be allocated
-source envCrusherRocm452.sh
-cd /path/to/build-omega-rocm452
+source envCrusherRocm520.sh
+cd /path/to/build-omega-rocm520
 ctest  # all tests should pass
 ```
 
@@ -69,9 +69,9 @@ Note, the use of the `hipcc` compiler is required to avoid undefined symbol erro
 
 ```
 module load PrgEnv-cray
-module load cmake/3.21.3
+module load cmake/3.23.2
 module load craype-accel-amd-gfx90a
-module load rocm/4.5.2
+module load rocm/5.2.0
 
 git clone https://github.com/LoicMarechal/libMeshb
 
@@ -140,7 +140,7 @@ Allocate a node and run:
 
 ```
 salloc -N 1 -t 10  -A <project>
-source /path/to/envCrusherRocm452.sh
+source /path/to/envCrusherRocm520.sh
 cd /path/to/run/dir
 ./runDeltaOshTime.sh
 ```
