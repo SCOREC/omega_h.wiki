@@ -1,6 +1,5 @@
 ## With CUDA Enabled and Kokkos Disabled
 
-The following was tested with [tag:kokkos3100](https://github.com/SCOREC/omega_h/releases/tag/kokkos3100).
 
 The following instructions assume that the environment variable `root` is set to the directory where all the source code and builds will be located.
 
