@@ -80,13 +80,8 @@ Note, this assumes that the system has an NVIDIA Turing GPU; change `Kokkos_ARCH
 
 ```
 cd $root
-git clone git@github.com:kokkos/kokkos.git
-cd kokkos
-git checkout 3.1.00
-cd -
-mkdir -p $kk
-cd $_/..
-cmake ../kokkos \
+git clone -b 3.1.00 git@github.com:kokkos/kokkos.git
+cmake -S kokkos --build ${kk%%install} \
   -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper \
   -DKokkos_ARCH_TURING75=ON \
   -DKokkos_ENABLE_SERIAL=ON \
@@ -96,7 +91,7 @@ cmake ../kokkos \
   -DKokkos_ENABLE_DEBUG=on \
   -DKokkos_ENABLE_PROFILING=on \
   -DCMAKE_INSTALL_PREFIX=$PWD/install
-make -j 24 install
+cmake --build ${kk%%install} --target install -j 24
 ```
 
 ### Omega_h
