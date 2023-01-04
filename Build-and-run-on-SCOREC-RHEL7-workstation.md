@@ -106,10 +106,8 @@ Note, this assumes that the system has an NVIDIA Turing GPU; change `Omega_h_CUD
 ```
 cd $root
 git clone git@github.com:SCOREC/omega_h.git
-[ -d $oh ] && rm -rf ${oh%%install}
-mkdir -p $oh 
-cd ${oh%%install}
-cmake ../omega_h \
+bdir=${oh%%install}
+cmake -S omega_h -B $bdir \
   -DCMAKE_INSTALL_PREFIX=$oh \
   -DBUILD_SHARED_LIBS=OFF \
   -DOmega_h_USE_Kokkos=ON \
@@ -120,8 +118,8 @@ cmake ../omega_h \
   -DCMAKE_CXX_COMPILER=`which mpicxx` \
   -DCMAKE_C_COMPILER=`which mpicc` \
   -DKokkos_PREFIX=$kk/lib64/cmake
-make VERBOSE=1 -j8 install
-ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
+cmake --build $bdir --target install -j8
+ctest --test-dir $bdir
 ```
 
 ## Build and run all the variants for testing a branch
