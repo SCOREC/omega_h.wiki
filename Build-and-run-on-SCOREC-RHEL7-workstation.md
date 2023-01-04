@@ -117,6 +117,7 @@ cmake ../omega_h \
   -DOmega_h_USE_MPI=on  \
   -DBUILD_TESTING=on  \
   -DCMAKE_CXX_COMPILER=`which mpicxx` \
+  -DCMAKE_C_COMPILER=`which mpicc` \
   -DKokkos_PREFIX=$kk/lib64/cmake
 make VERBOSE=1 -j8 install
 ctest -E warp_test_parallel # see https://github.com/SCOREC/pumi-pic/pull/65#issuecomment-824335130
