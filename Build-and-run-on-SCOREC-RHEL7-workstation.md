@@ -69,6 +69,7 @@ module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
 module load gcc/7.4.0-c5aaloy cuda/10.2
 module load mpich/3.3.1-bfezl2l
 module load cmake
+export MPICH_CXX=$kk/bin/nvcc_wrapper
 ```
 
 ### Kokkos 
