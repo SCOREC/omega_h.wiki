@@ -1,3 +1,7 @@
+## Setup
+
+Create a top level directory and run all of the following commands from it (unless otherwise noted).
+
 ## Environment
 
 Create a file named `envFrontier.sh` with the following contents:
@@ -19,7 +23,7 @@ source envFrontier.sh
 Create a file named `installKokkos.sh` with the following contents:
 
 ```
-git clone git@github.com:Kokkos/kokkos.git
+git clone -b 4.0.01 git@github.com:Kokkos/kokkos.git
 
 bdir=$PWD/buildKokkosVega90a
  
@@ -52,6 +56,8 @@ Run it:
 ```
 
 ## Build Omega_h
+
+The following was tested with reducedThrust@75d6fa36.
 
 Create a file named `doConfigOmegah.sh` with the following contents:
 
