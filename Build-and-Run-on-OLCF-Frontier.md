@@ -93,8 +93,7 @@ cmake --build buildOmegahVega90a -j8
 
 ## Test
 
-Create a file named 'runCtest.sh' with the following contents:
-
 ```
-
+cd buildOmegahVega90a
+srun -A CSC262 -t 00:02:00 -q debug -N 1 -n 1 -c1 --gpus-per-task=1 ctest #this will block until the allocation is available
 ```
