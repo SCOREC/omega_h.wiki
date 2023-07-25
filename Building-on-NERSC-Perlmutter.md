@@ -1,4 +1,4 @@
-The following was tested with reducedThrust@2745b6b4.
+The following was tested with SCOREC/omega_h reducedThrust@2745b6b4 and Kokkos master@1a3ea28f6.
 
 ## environment setup
 
