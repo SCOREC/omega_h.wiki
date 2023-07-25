@@ -1,56 +1,59 @@
-The following was tested with master@eac504c0.
+The following was tested with reducedThrust@2745b6b4.
 
 ## environment setup
 
-Using the default `cuda/11.3` module results in a hang during compilation of `Omega_h_adj.cpp`; `cuda/11.1.1` does not have this problem.  Note, there is a [regression in cuda 11.2 that prevents us from using it to build Omega_h](https://github.com/SCOREC/omega_h/issues/14).
-
 ```
-module load cmake/3.20.5
 module load PrgEnv-gnu
-module load cpe-cuda
-module swap cuda cuda/11.1.1
+module load cudatoolkit/11.5
+module load cmake/3.24.3
+#cuda 11.7 is loaded/available by default
+#craype-accel-nvidia80 is loaded by default
 ```
 
 ## build and test
 
+### Kokkos
+
 ```
-cmake ../omega_h \
+bdir=build-kokkos-perlGcc11
+cmake -S kokkos -B $bdir \
+  -DBUILD_SHARED_LIBS=ON \
+  -DCRAYPE_LINK_TYPE=dynamic \
+  -DCMAKE_CXX_COMPILER=$PWD/kokkos/bin/nvcc_wrapper \
+  -DKokkos_ARCH_AMPERE80=ON \
+  -DKokkos_ENABLE_SERIAL=ON \
+  -DKokkos_ENABLE_OPENMP=off \
+  -DKokkos_ENABLE_CUDA=on \
+  -DKokkos_ENABLE_CUDA_LAMBDA=on \
+  -DKokkos_ENABLE_DEBUG=off \
+  -DCMAKE_INSTALL_PREFIX=$bdir/install
+```
+
+### Omega_h - MPI off
+
+```
+#!/bin/bash -ex
+
+usage="Usage: $0  <mpi=on|off>"
+[[ $# -ne 1 ]] && echo $usage && exit 1
+
+mpi=$1
+[[ $mpi != "on" && $mpi != "off" ]] && echo $usage && exit 1
+
+bdir=build-omegah-perlGcc11
+cmake -S omega_h -B $bdir \
   -DCMAKE_INSTALL_PREFIX=$PWD/install \
-  -DBUILD_SHARED_LIBS=off \
-  -DOmega_h_USE_Kokkos=off \
-  -DOmega_h_USE_CUDA=on \
+  -DBUILD_SHARED_LIBS=on \
+  -DOmega_h_USE_Kokkos=on \
   -DOmega_h_CUDA_ARCH=80 \
-  -DOmega_h_USE_MPI=on \
+  -DOmega_h_USE_MPI=$mpi \
+  -DOmega_h_USE_libMeshb=on \
   -DBUILD_TESTING=on \
-  -DCMAKE_CXX_COMPILER=CC \
-  -DCMAKE_CUDA_FLAGS="-I$MPICH_DIR/include"
+  -DCMAKE_CXX_COMPILER=CC
 
-```
-To fix the following error:
-```
-In file included from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_comm.hpp:6,
-                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_cmdline.hpp:8,
-                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_compare.hpp:6,
-                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_adapt.hpp:7,
-                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_amr.hpp:4,
-                 from /global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_amr.cpp:1:
-/global/homes/z/zhangc20/xgcm/omega_h/src/Omega_h_mpi.h:35:10: fatal error: mpi.h: No such file or directory
-   35 | #include <mpi.h>
-```
-add:
-```
--DCMAKE_CUDA_FLAGS="-I$MPICH_DIR/include"
+cmake --build $bdir -j8
 ```
 
-as suggested [here](https://centers.hpc.mil/users/advancedTopics/Build_CUDA_src_with_MPI_when_mpih_not_found.html).
-
-
-```
-make -j8
-ctest
-```
-
-For packages not using the Cray compiler wrappers (this is what omega_h does), [this NERSC page](https://docs.nersc.gov/development/build-tools/cmake/#mpi) suggests adding logic after `find_package(MPI)` to define an `foo-mpi` target. 
 
 ## Issues
 
