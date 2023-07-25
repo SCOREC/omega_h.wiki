@@ -10,7 +10,20 @@ module load cmake/3.24.3
 #craype-accel-nvidia80 is loaded by default
 ```
 
-## build and test
+## build
+
+### libmeshb - if running deltawing adapt benchmark
+
+```
+git clone git@github.com:LoicMarechal/libMeshb.git
+bdir=build-libMeshb-perlGcc11
+cmake -S libMeshb -B $bdir \
+  -DCMAKE_C_COMPILER=gcc \
+  -DBUILD_SHARED_LIBS=on \
+  -DCMAKE_Fortran_COMPILER=gfortran \
+  -DCMAKE_INSTALL_PREFIX=$bdir/install
+cmake --build $bdir --target install -j8
+```
 
 ### Kokkos
 
@@ -34,11 +47,14 @@ cmake -S kokkos -B $bdir \
 ```
 #!/bin/bash -ex
 
-usage="Usage: $0  <mpi=on|off>"
-[[ $# -ne 1 ]] && echo $usage && exit 1
+usage="Usage: $0  <mpi=on|off> <libmeshb=on|off>"
+[[ $# -ne 2 ]] && echo $usage && exit 1
 
 mpi=$1
 [[ $mpi != "on" && $mpi != "off" ]] && echo $usage && exit 1
+
+libmeshb=$2
+[[ $libmeshb != "on" && $libmeshb != "off" ]] && echo $usage && exit 1
 
 bdir=build-omegah-perlGcc11
 cmake -S omega_h -B $bdir \
@@ -47,11 +63,56 @@ cmake -S omega_h -B $bdir \
   -DOmega_h_USE_Kokkos=on \
   -DOmega_h_CUDA_ARCH=80 \
   -DOmega_h_USE_MPI=$mpi \
-  -DOmega_h_USE_libMeshb=on \
+  -DOmega_h_USE_libMeshb=$libmeshb \
   -DBUILD_TESTING=on \
   -DCMAKE_CXX_COMPILER=CC
 
 cmake --build $bdir -j8
+```
+
+## delta wing benchmark
+
+clone repo of inputs:
+
+```
+git lfs install #there will be some errors about this not being a git repo - ignore them /flamesuiton
+git clone git@github.com:UGAWG/parallel-adapt-results.git 
+```
+
+create slurm run script `runDelta.sh` and submit with `sbatch runDelta.sh`.  Note, the directory of inputs, the binary `ugawg_hsc`, and the slurm run script are all expected to be in the `$PSCRATCH/omegahDeltaWingAdapt` directory in perlmutter scratch.
+
+```
+#!/bin/bash
+#SBATCH -A <YourProject>
+#SBATCH -C gpu
+#SBATCH -q debug
+#SBATCH -t 00:10:00
+#SBATCH -n 1
+#SBATCH -c 32
+#SBATCH --gpus-per-task 1
+#SBATCH -J delta
+#SBATCH -o delta.%J
+#SBATCH -e delta.%J
+
+wdir=$PSCRATCH/omegahDeltaWingAdapt/
+source $wdir/envPerlGnu112.sh
+bin=$wdir/
+delta=$wdir/parallel-adapt-results/delta-wing/fun3d-fv-lp2
+mesh=$delta/delta50k.meshb
+mach=$delta/delta50k-mach.solb
+run="srun"
+for case in 50k 500k; do
+  metric=$delta/scaled-metric/delta${case}-metric.solb
+  [ "$case" == "50k" ] && metric=$delta/delta${case}-metric.solb
+  for opt in time pool timePool; do
+    arg=""
+    [ "$opt" == "time" ] && arg="--osh-time" && export CUDA_LAUNCH_BLOCKING=1
+    [ "$opt" == "pool" ] && arg="--osh-pool" && unset CUDA_LAUNCH_BLOCKING
+    [ "$opt" == "timePool" ] && arg="--osh-time --osh-pool" && export CUDA_LAUNCH_BLOCKING=1 
+    echo $case $arg
+    $run $bin/ugawg_hsc $arg $mesh $mach $metric $case &> ${case}-${opt}.log
+  done
+done
 ```
 
 
