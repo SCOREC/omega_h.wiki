@@ -6,18 +6,18 @@ Create a top level directory and run all of the following commands from it (unle
 
 ## Environment
 
-Create a file named `envFrontier.sh` with the following contents:
+Create a file named `envHipccFrontier.sh` with the following contents:
 
 ```
-module load PrgEnv-gnu
-module load amd-mixed
+module load amd-mixed/5.5.1
 export CRAYPE_LINK_TYPE=dynamic #kokkos configure warns about this
+unset HIP_PATH
 ```
 
 Source the file each time you start a new session:
 
 ```
-source envFrontier.sh
+source envHipccFrontier.sh
 ```
 
 ## Build Kokkos
@@ -25,13 +25,28 @@ source envFrontier.sh
 Create a file named `installKokkos.sh` with the following contents:
 
 ```
-git clone -b 4.0.01 git@github.com:Kokkos/kokkos.git
+git clone -b develop git@github.com:Kokkos/kokkos.git # tested with 6d2005a5c
 
-bdir=$PWD/buildKokkosVega90a
+buildType=$1
+[[ $buildType != "release" && $buildType != "debug" && $buildType != "RelWithDebInfo" ]] && 
+  echo " buildType != [release|debug|RelWithDebInfo] " &&
+  exit 1
+
+compiler=$2
+[[ $compiler != "amdclang" && $compiler != "hipcc" ]] && 
+  echo " compiler != [amdclang|hipcc] " &&
+  exit 1
+
+cxx=""
+[[ $compiler == "amdclang" ]] && cxx="CC"
+[[ $compiler == "hipcc" ]] && cxx="hipcc"
+
+bdir=$PWD/buildKokkosVega90a_${buildType}_${compiler}
  
-cmake -S kokkos -B $bdir \
- -DCMAKE_BUILD_TYPE=RelWithDebInfo\
- -DCMAKE_CXX_COMPILER=hipcc\
+cmake -S ../kokkos -B $bdir \
+ -DCMAKE_BUILD_TYPE=${buildType}\
+ -DCMAKE_CXX_COMPILER=${cxx} \
+ -DCMAKE_CXX_STANDARD=17 \
  -DCMAKE_CXX_EXTENSIONS=OFF\
  -DKokkos_ENABLE_TESTS=OFF\
  -DKokkos_ENABLE_EXAMPLES=OFF\
@@ -48,61 +63,75 @@ cmake --build $bdir -j8 --target install
 Make it executable:
 
 ```
-chmod +x installKokkos.sh
+chmod +x installKokkos.sh 
 ```
 
 Run it:
 
 ```
-./installKokkos.sh
+./installKokkos.sh release hipcc
 ```
 
 ## Build Omega_h
 
-The following was tested with reducedThrust@75d6fa36.
+The following was tested with reducedThrust@2745b6b4.
 
-Create a file named `doConfigOmegah.sh` with the following contents:
+Create a file named `buildOmegah.sh` with the following contents:
 
 ```
 git clone -b reducedThrust git@github.com:SCOREC/omega_h.git
 
-bdir=$PWD/buildOmegahVega90a
+buildType=$1
+[[ $buildType != "release" && $buildType != "debug" && $buildType != "RelWithDebInfo" ]] && 
+  echo " buildType != [release|debug|RelWithDebInfo] " &&
+  exit 1
+
+mpi=$2
+[[ $mpi != "on" && $mpi != "off" ]] && 
+  echo " mpi != [on|off] " &&
+  exit 1
+
+compiler=$3
+[[ $compiler != "amdclang" && $compiler != "hipcc" ]] && 
+  echo " compiler != [amdclang|hipcc] " &&
+  exit 1
+
+cxx=""
+[[ $compiler == "amdclang" ]] && cxx="CC"
+[[ $compiler == "hipcc" ]] && cxx="hipcc"
+
+bdir=$PWD/buildOmegahVega90a_MPI${mpi}_${buildType}_${compiler}
  
-cmake -S omega_h -B $bdir \
+cmake -S ../omega_h -B $bdir \
+-DCMAKE_BUILD_TYPE=${buildType} \
 -DCMAKE_INSTALL_PREFIX=$bdir/install \
--DCMAKE_BUILD_TYPE=Debug \
 -DBUILD_SHARED_LIBS=OFF \
--DOmega_h_USE_CUDA=OFF \
--DOmega_h_USE_MPI=OFF \
+-DOmega_h_USE_MPI=$mpi \
 -DOmega_h_USE_OpenMP=OFF \
--DCMAKE_CXX_COMPILER=hipcc \
+-DCMAKE_CXX_COMPILER=${cxx} \
 -DOmega_h_USE_Kokkos=ON \
--DKokkos_PREFIX=$PWD/buildKokkosVega90a/install \
+-DKokkos_PREFIX=$PWD/buildKokkosVega90a_${buildType}_${compiler}/install \
 -DBUILD_TESTING=ON
+
+cmake --build $bdir -j8
 ```
 
 Make it executable:
 
 ```
-chmod +x doConfigOmegah.sh
+chmod +x buildOmegah.sh
 ```
 
 Run it:
 
 ```
-./doConfigOmegah.sh
-```
-
-Build:
-
-```
-cmake --build buildOmegahVega90a -j8
+./buildOmegah.sh release hipcc
 ```
 
 ## Test
 
 ```
-cd buildOmegahVega90a
+cd buildOmegahVega90a_* #edit this
 srun -A CSC262 -t 00:02:00 -q debug -N 1 -n 1 -c1 --gpus-per-task=1 ctest #this will block until the allocation is available
 ```
 
