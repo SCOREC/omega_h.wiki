@@ -72,6 +72,22 @@ Run it:
 ./installKokkos.sh release hipcc
 ```
 
+## Build LibMeshb -- Optional --
+
+```
+git clone git@github.com:LoicMarechal/libMeshb.git # tested with b4a9151
+
+buildType=release
+bdir=$PWD/buildLibMeshbVega90a_${buildType}
+
+cmake -S ../libMeshb -B $bdir \
+ -DCMAKE_BUILD_TYPE=${buildType}\
+ -DCMAKE_C_COMPILER=hipcc \
+ -DCMAKE_INSTALL_PREFIX=$bdir/install
+
+cmake --build $bdir --target install -j8
+```
+
 ## Build Omega_h
 
 The following was tested with reducedThrust@2745b6b4.
@@ -86,15 +102,20 @@ buildType=$1
   echo " buildType != [release|debug|RelWithDebInfo] " &&
   exit 1
 
-mpi=$2
-[[ $mpi != "on" && $mpi != "off" ]] && 
-  echo " mpi != [on|off] " &&
-  exit 1
+mpi=off
 
-compiler=$3
+compiler=$2
 [[ $compiler != "amdclang" && $compiler != "hipcc" ]] && 
   echo " compiler != [amdclang|hipcc] " &&
   exit 1
+
+libmesh=$3
+[[ $libmesh != "on" && $libmesh != "off" ]] && 
+  echo " libmesh != [on|off] " &&
+  exit 1
+
+libmeshArgs=""
+[[ $libmesh == "on" ]] && libmeshArgs="-DlibMeshb_PREFIX=$PWD/buildLibMeshbVega90a_release/install"
 
 cxx=""
 [[ $compiler == "amdclang" ]] && cxx="CC"
@@ -111,6 +132,8 @@ cmake -S ../omega_h -B $bdir \
 -DCMAKE_CXX_COMPILER=${cxx} \
 -DOmega_h_USE_Kokkos=ON \
 -DKokkos_PREFIX=$PWD/buildKokkosVega90a_${buildType}_${compiler}/install \
+-DOmega_h_USE_libMeshb=${libmesh} \
+${libmeshArgs} \
 -DBUILD_TESTING=ON
 
 cmake --build $bdir -j8
@@ -125,7 +148,7 @@ chmod +x buildOmegah.sh
 Run it:
 
 ```
-./buildOmegah.sh release hipcc
+./buildOmegah.sh release hipcc off #last argument disables libmeshb
 ```
 
 ## Test
