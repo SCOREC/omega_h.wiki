@@ -1,4 +1,4 @@
-This page is documenting the status of Omega_h prior to the merge of https://github.com/SCOREC/omega_h/pull/60.
+This following details the usage of Thrust and CUDA APIs in Omega_h prior to the merge of https://github.com/SCOREC/omega_h/pull/60.
 
 ## Thrust 
 
