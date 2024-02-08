@@ -61,4 +61,7 @@ cmake -S omega_h -B $bdir \
  
 #build all the tests, takes ~30mins on aurora
 cmake --build $bdir -j32
+
+#run the tests
+ctest --test-dir $bdir --no-tests=error --timeout 40 --repeat until-fail:5
 ```
