@@ -1,3 +1,5 @@
+This page is documenting the status of Omega_h prior to the merge of https://github.com/SCOREC/omega_h/pull/60.
+
 ## Thrust 
 
 ```
