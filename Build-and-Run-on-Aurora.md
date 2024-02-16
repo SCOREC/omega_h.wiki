@@ -65,3 +65,7 @@ cmake --build $bdir -j32
 #run the tests
 ctest --test-dir $bdir --no-tests=error --timeout 40 --repeat until-fail:5
 ```
+
+## Delta Wing Benchmark
+
+Omega_h meshes: https://zenodo.org/records/10672130
