@@ -69,3 +69,29 @@ ctest --test-dir $bdir --no-tests=error --timeout 40 --repeat until-fail:5
 ## Delta Wing Benchmark
 
 Omega_h meshes: https://zenodo.org/records/10672130
+
+Run script:
+
+```
+#!/bin/bash
+bin=~/projects/deltaWingAdapt/buildOmegahPVC_MPIon_release/src/
+mesh=/path/to/deltaWing_500kMetric.osh
+for implicitScaling in On Off; do 
+  [ "$implicitScaling" == Off ] && export EnableImplicitScaling=0 && export ZE_AFFINITY_MASK=0.0
+  [ "$implicitScaling" == On ] && unset EnableImplicitScaling && unset ZE_AFFINITY_MASK
+  for r in {0..3}; do 
+      case=500k
+      for opt in noTimePool time pool timePool; do
+        arg=""
+        [ "$opt" == "time" ] && arg="--osh-time" && export ZE_SERIALIZE=2
+        [ "$opt" == "pool" ] && arg="--osh-pool" && unset ZE_SERIALIZE
+        [ "$opt" == "timePool" ] && arg="--osh-time --osh-pool" && export ZE_SERIALIZE=2
+        set -x
+        logFile=${case}-${opt}-run${r}-implicitScaling${implicitScaling}.log
+        echo $logFile
+        $bin/ugawg_hsc_oshmeshload $arg $mesh &> ${logFile}
+        set +x
+      done #opt
+  done #runs
+done #scaling
+```
