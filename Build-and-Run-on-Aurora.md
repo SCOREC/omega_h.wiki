@@ -74,7 +74,7 @@ Run script for a single tile:
 
 ```
 #!/bin/bash
-bin=~/projects/deltaWingAdapt/buildOmegahPVC_MPIon_release/src/
+bin=/path/to/omegahKkSycl/buildOmegahKkSyclAot/src
 mesh=/path/to/deltaWing_500kMetric.osh
 for implicitScaling in On Off; do 
   [ "$implicitScaling" == Off ] && export EnableImplicitScaling=0 && export ZE_AFFINITY_MASK=0.0
