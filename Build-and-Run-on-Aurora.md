@@ -49,12 +49,12 @@ bdir=$PWD/buildOmegahKkSyclAot
 cmake -S omega_h -B $bdir \
 -DCMAKE_INSTALL_PREFIX=$bdir/install \
 -DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_CXX_COMPILER=mpicxx \
+-DCMAKE_EXE_LINKER_FLAGS="-fsycl-max-parallel-link-jobs=48 -Xsycl-target-backend '-device pvc -options -ze-intel-enable-auto-large-GRF-mode'" \
 -DBUILD_SHARED_LIBS=OFF \
 -DOmega_h_USE_CUDA=OFF \
--DOmega_h_USE_MPI=OFF \
 -DOmega_h_USE_OpenMP=OFF \
--DCMAKE_CXX_COMPILER=icpx \
--DCMAKE_EXE_LINKER_FLAGS="-fsycl-max-parallel-link-jobs=48 -Xsycl-target-backend '-device pvc -options -ze-intel-enable-auto-large-GRF-mode'" \
+-DOmega_h_USE_MPI=ON \
 -DOmega_h_USE_Kokkos=ON \
 -DKokkos_PREFIX=$PWD/buildKokkosSycl/install
 -DBUILD_TESTING=ON
