@@ -68,9 +68,9 @@ ctest --test-dir $bdir --no-tests=error --timeout 40 --repeat until-fail:5
 
 ## Delta Wing Benchmark
 
-Omega_h meshes: https://zenodo.org/records/10672130
+Download the Omega_h delta wing meshes: https://zenodo.org/records/10672130
 
-Run script:
+Run script for a single tile:
 
 ```
 #!/bin/bash
