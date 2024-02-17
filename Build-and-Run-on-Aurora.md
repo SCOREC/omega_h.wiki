@@ -1,4 +1,4 @@
-The following script will build Kokkos and Omega_h on an aurora compute node.
+The following script will build Kokkos and Omega_h on an aurora compute node.  This was tested with scorec/omega_h @ 7a39707.
 
 
 ```
