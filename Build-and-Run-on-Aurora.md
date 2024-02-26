@@ -56,7 +56,7 @@ cmake -S omega_h -B $bdir \
 -DOmega_h_USE_OpenMP=OFF \
 -DOmega_h_USE_MPI=ON \
 -DOmega_h_USE_Kokkos=ON \
--DKokkos_PREFIX=$PWD/buildKokkosSycl/install
+-DKokkos_PREFIX=$PWD/buildKokkosSycl/install \
 -DBUILD_TESTING=ON
  
 #build all the tests, takes ~30mins on aurora
