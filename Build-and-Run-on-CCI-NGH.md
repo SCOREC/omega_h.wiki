@@ -1,5 +1,3 @@
-# Build and Run on CCI NGH
-
 This document is a guide to building Omega_h with Kokkos with support for shared memory spaces on [CCI's
 NVIDIA GraceHopper nodes](https://docs.cci.rpi.edu/clusters/NGH_Cluster/). This documents assumes you are already logged into a node. All of the following commands are run from the same working directory, unless otherwise specified.
 
