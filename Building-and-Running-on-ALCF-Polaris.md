@@ -44,3 +44,13 @@ cmake -S omega_h -B $bdir \
 
 cmake --build build-omegah-gcc12/ -j 12
 ```
+
+## Test Omega_h
+
+```
+qsub -I -l select=1 -l filesystems=home:eagle -l walltime=1:00:00 -q debug -A <project>
+# on the allocated node
+# setup the environment described above
+cd build-omegah-gcc12
+ctest # all tests should pass
+```
