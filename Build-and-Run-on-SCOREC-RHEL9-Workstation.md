@@ -40,8 +40,8 @@ cmake -S omega_h -B $bdir \
   -DKokkos_PREFIX=$PWD/buildKokkosCuda/install \
   -DOmega_h_CUDA_ARCH=75 \
   -DOmega_h_USE_MPI=on \
-  -DMPIEXEC_EXECUTABLE=`which mpiexec` \
-  -DBUILD_TESTING=on
+  -DBUILD_TESTING=on \
+  -DCMAKE_CXX_COMPILER=mpicxx
 cmake --build $bdir -j 24
 ctest --test-dir $bdir
 ```
