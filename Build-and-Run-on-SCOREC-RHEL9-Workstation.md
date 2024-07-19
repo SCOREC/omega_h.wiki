@@ -18,6 +18,7 @@ git clone -b develop git@github.com:Kokkos/kokkos.git
 bdir=buildKokkosCuda
 cmake -S kokkos -B $bdir \
   -DCMAKE_CXX_COMPILER=g++ \
+  -DBUILD_SHARED_LIBS=on \
   -DKokkos_ARCH_AMPERE86=on \
   -DKokkos_ENABLE_SERIAL=ON \
   -DKokkos_ENABLE_OPENMP=off \
