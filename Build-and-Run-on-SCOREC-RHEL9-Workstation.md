@@ -35,13 +35,12 @@ git clone git@github.com:SCOREC/omega_h.git
 bdir=buildOmegahCuda
 cmake -S omega_h -B $bdir \
   -DCMAKE_INSTALL_PREFIX=$PWD/$bdir/install \
-  -DBUILD_SHARED_LIBS=off \
   -DOmega_h_USE_Kokkos=on \
   -DKokkos_PREFIX=$PWD/buildKokkosCuda/install \
   -DOmega_h_CUDA_ARCH=75 \
   -DOmega_h_USE_MPI=on \
   -DBUILD_TESTING=on \
-  -DCMAKE_CXX_COMPILER=mpicxx
+  -DCMAKE_CXX_COMPILER=g++
 cmake --build $bdir -j 24
 ctest --test-dir $bdir
 ```
