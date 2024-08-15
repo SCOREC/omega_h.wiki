@@ -11,6 +11,9 @@ cuda/12.1.1-zxa4msk
 
 ## build kokkos
 
+Note, the `-DKokkos_ARCH_<ARCH>` flag should be set to match the capability of your GPU.  See https://kokkos.org/kokkos-core-wiki/keywords.html#architectures for the available Kokkos CMake options.  The following pages provide the architecture and the compute capability of NVIDIA GPUs: 
+- https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units#Desktop_GPUs  
+- https://developer.nvidia.com/cuda-gpus
 
 
 ```
@@ -30,6 +33,8 @@ cmake --build $bdir -j 24 --target install
 ```
 
 ## build and test omegah
+
+As done for Kokkos, the `-DOmega_h_CUDA_ARCH` flag should be set to match the compute capability of your GPU.
 
 ```
 git clone git@github.com:SCOREC/omega_h.git
