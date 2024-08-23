@@ -52,43 +52,40 @@ git push -u scorec omegah####
 Create a file named `testSpackOmegah.sh`:
 
 ```
-#!/bin/bash                                                                                                                                                                                                                                                                                                                  
-[[ $# -ne 1 ]] && echo "Test a Omega_h Spack build." && echo "Usage: $0 <branch name>" && exit 1                                                                                                                                                                                                                                
-set -x                                                                                                                                                                                                                                                                                                                       
-branch=$1                                                                                                                                                                                                                                                                                                                    
-date=`date +%F-%H-%M`                                                                                                                                                                                                                                                                                                        
-ohSpackDir=$PWD/omegahSpack_${date}                                                                                                                                                                                                                                                                                          
-mkdir -p $ohSpackDir                                                                                                                                                                                                                                                                                                       
-cd $ohSpackDir                                                                                                                                                                                                                                                                                                             
-git clone -b ${branch} git@github.com:SCOREC/spack.git                                                                                                                                                                                                                                                                       
-cd spack                                                                                                                                                                                                                                                                                                                     
-                                                                                                                                                                                                                                                                                                                             
-# setup scratch space for spack                                                                                                                                                                                                                                                                                              
-spackScratch=$ohSpackDir/spack_scratch                                                                                                                                                                                                                                                                                     
-mkdir -p $spackScratch                                                                                                                                                                                                                                                                                                       
-export SPACK_USER_CACHE_PATH=$spackScratch                                                                                                                                                                                                                                                                                   
-export SPACK_DISABLE_LOCAL_CONFIG=true #disable use of user and system config files                                                                                                                                                                                                                                          
-                                                                                                                                                                                                                                                                                                                             
-export SPACK_ROOT=$PWD                                                                                                                                                                                                                                                                                                       
-source $SPACK_ROOT/share/spack/setup-env.sh                                                                                                                                                                                                                                                                                  
-which spack # sanity check                                                                                                                                                                                                                                                                                                   
-                                                                                                                                                                                                                                                                                                                             
-#specify upstream                                                                                                                                                                                                                                                                                                            
-(                                                                                                                                                                                                                                                                                                                            
-cat <<APPEND_HEREDOC
-upstreams:
-  spack-instance-1:
-      install_tree: /path/to/spack/package/install/dir
-APPEND_HEREDOC
-) >> $SPACK_ROOT/etc/spack/upstreams.yaml                                                                                                                                                                                                                                                                       
-                                                                                                                                                                                                                                                                                                                             
-#add compiler                                                                                                                                                                                                                                                                                                                
-spack compiler add /path/to/compiler/install/dir                                                                                                                                                                                               
-                                                                                                                                                                                                                                                                                                                             
-spack find #sanity check that the upstream was found                                                                                                                                                                                                                                                                                                                  
-spec="omega-h"                                                                                                                                                                                                                                                                                                                  
-spack spec -I $spec                                                                                                                                                                                                                                                                                                          
-spack install --fail-fast $spec   
+#!/bin/bash
+[[ $# -ne 1 ]] && echo "Test a Omega_h Spack build." && echo "Usage: $0 <branch name>" && exit 1
+branch=$1
+date=`date +%F-%H-%M`
+ohSpackDir=$PWD/omegahSpack_${date}
+mkdir -p $ohSpackDir
+pushd $ohSpackDir
+git clone -b ${branch} git@github.com:SCOREC/spack.git
+pushd spack
+
+# setup scratch space for spack
+spackScratch=$ohSpackDir/spack_scratch
+mkdir -p $spackScratch
+export SPACK_USER_CACHE_PATH=$spackScratch
+export SPACK_DISABLE_LOCAL_CONFIG=true #disable use of user and system config files
+
+export SPACK_ROOT=$PWD
+source $SPACK_ROOT/share/spack/setup-env.sh
+which spack # sanity check
+
+spack config add config:install_tree:$ohSpackDir/install
+
+#add compiler
+spack compiler add /path/to/compiler/install/dir
+
+spack find #sanity check that the upstream was found
+spec="omega-h@scorec.#### ~mpi ~trilinos +kokkos"
+spack spec -I $spec
+spack install --fail-fast $spec 
+
+#set the arch and version as needed
+spec="omega-h@scorec.#### +cuda ~mpi ~trilinos +kokkos ^kokkos+cuda+wrapper cuda_arch=## cuda_lambda=true"
+spack spec -I $spec
+spack install --fail-fast $spec 
 ```
 
 Run the script:
