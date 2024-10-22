@@ -9,7 +9,7 @@ Create a top level directory and run all of the following commands from it (unle
 Create a file named `envHipccFrontier.sh` with the following contents:
 
 ```
-module load amd-mixed/5.5.1
+module load amd-mixed/6.2.0
 export CRAYPE_LINK_TYPE=dynamic #kokkos configure warns about this
 unset HIP_PATH
 ```
@@ -43,7 +43,7 @@ cxx=""
 
 bdir=$PWD/buildKokkosVega90a_${buildType}_${compiler}
  
-cmake -S ../kokkos -B $bdir \
+cmake -S ./kokkos -B $bdir \
  -DCMAKE_BUILD_TYPE=${buildType}\
  -DCMAKE_CXX_COMPILER=${cxx} \
  -DCMAKE_CXX_STANDARD=17 \
@@ -80,7 +80,7 @@ git clone git@github.com:LoicMarechal/libMeshb.git # tested with b4a9151
 buildType=release
 bdir=$PWD/buildLibMeshbVega90a_${buildType}
 
-cmake -S ../libMeshb -B $bdir \
+cmake -S ./libMeshb -B $bdir \
  -DCMAKE_BUILD_TYPE=${buildType}\
  -DCMAKE_C_COMPILER=hipcc \
  -DCMAKE_INSTALL_PREFIX=$bdir/install
@@ -123,7 +123,7 @@ cxx=""
 
 bdir=$PWD/buildOmegahVega90a_MPI${mpi}_${buildType}_${compiler}
  
-cmake -S ../omega_h -B $bdir \
+cmake -S ./omega_h -B $bdir \
 -DCMAKE_BUILD_TYPE=${buildType} \
 -DCMAKE_INSTALL_PREFIX=$bdir/install \
 -DBUILD_SHARED_LIBS=OFF \
