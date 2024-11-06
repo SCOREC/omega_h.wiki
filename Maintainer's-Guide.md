@@ -1,5 +1,16 @@
 ## Creating a Release
 
+0. select the new version number following https://semver.org/:
+```
+Given a version number MAJOR.MINOR.PATCH, increment the:
+
+    MAJOR version when you make incompatible API changes
+    MINOR version when you add functionality in a backward compatible manner
+    PATCH version when you make backward compatible bug fixes
+
+Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
+```
+
 1. create a github issue documenting significant release changes; review the commit log and closed issues to find them
 
 ```
@@ -10,6 +21,7 @@ This issue is to document functionality and features added to Omega_h since the 
 ```
 
 2. apply the issue/PR label 'scorec-v#.#.#' to significant issues and PR that are part of the release
+
 3. increase the Omega_h version # in [CMakeLists.txt](https://github.com/SCOREC/omega_h/blob/3d5cd6690411bfc24f3205d955f9d34e76eb8da3/CMakeLists.txt#L3) in the `master` branch
 4. commit; include the issue # in the commit message
 
