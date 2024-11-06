@@ -83,8 +83,6 @@ export SPACK_ROOT=$PWD
 source $SPACK_ROOT/share/spack/setup-env.sh
 which spack # sanity check
 
-spack config add config:install_tree:$ohSpackDir/install
-
 #add compiler
 spack compiler add /path/to/compiler/install/dir
 
