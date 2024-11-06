@@ -58,7 +58,7 @@ source share/spack/setup-env.sh
 git push -u scorec omegah####
 ```
 
-4. As of spack 0.21.0 (develop@abad16c) the following script will build and install pumi.
+4. As of spack 0.23.0 the following script will build and install omegah.
 
 Create a file named `testSpackOmegah.sh`:
 
