@@ -1,7 +1,13 @@
-The following script will build Kokkos and Omega_h on an aurora compute node.  This was tested with scorec/omega_h @ 7a39707.
-
-
+The following script will build Kokkos and Omega_h on an aurora compute node.  This was tested with scorec/omega_h @ 30cbd3a with the following Aurora environment:
 ```
+Currently Loaded Modules:
+  1) gcc-runtime/13.3.0-ghotoln (H)   4) mpc/1.3.1-rdrlvsl       (H)   7) libiconv/1.17-jjpb4sl         (H)  10) yaksa/0.3-7ks5f26             (H)  13) cray-pals/1.4.0     16) cmake/3.30.5
+  2) gmp/6.3.0-mtokfaw          (H)   5) gcc/13.3.0                    8) libxml2/2.13.5                     11) mpich/opt/develop-git.6037a7a      14) cray-libpals/1.4.0
+  3) mpfr/4.2.1-gkcdl5w         (H)   6) oneapi/release/2025.0.5       9) hwloc/2.11.3-mpich-level-zero      12) libfabric/1.22.0                   15) gmake/4.4.1
+```
+
+
+```bash
 #!/bin/bash
  
 root=`date "+%m-%d-%Y_%H.%M.%S"`
@@ -13,10 +19,8 @@ mkdir omegahKkSycl
 cd omegahKkSycl
 git clone https://github.com/SCOREC/omega_h.git
 git clone -b develop https://github.com/Kokkos/kokkos.git
- 
-module use /soft/modulefiles
-module load spack-pe-gcc cmake \
-oneapi/eng-compiler/2023.12.15.002 \
+
+module load cmake
 
 #use explicit scaling
 export EnableImplicitScaling=0
@@ -72,7 +76,7 @@ Download the Omega_h delta wing meshes: https://zenodo.org/records/10672130
 
 Run script for a single tile:
 
-```
+```bash
 #!/bin/bash
 bin=/path/to/omegahKkSycl/buildOmegahKkSyclAot/src
 mesh=/path/to/deltaWing_500kMetric.osh
