@@ -8,7 +8,7 @@ Create a top level directory and run all of the following commands from it (unle
 
 Create a file named `envHipccFrontier.sh` with the following contents:
 
-```
+```bash
 module load amd-mixed/6.2.0
 export CRAYPE_LINK_TYPE=dynamic #kokkos configure warns about this
 unset HIP_PATH
@@ -16,7 +16,7 @@ unset HIP_PATH
 
 Source the file each time you start a new session:
 
-```
+```bash
 source envHipccFrontier.sh
 ```
 
@@ -24,7 +24,7 @@ source envHipccFrontier.sh
 
 Create a file named `installKokkos.sh` with the following contents:
 
-```
+```bash
 git clone -b develop git@github.com:Kokkos/kokkos.git # tested with 6d2005a5c
 
 buildType=$1
@@ -62,19 +62,19 @@ cmake --build $bdir -j8 --target install
 
 Make it executable:
 
-```
+```bash
 chmod +x installKokkos.sh 
 ```
 
 Run it:
 
-```
+```bash
 ./installKokkos.sh release hipcc
 ```
 
 ## Build LibMeshb -- Optional --
 
-```
+```bash
 git clone git@github.com:LoicMarechal/libMeshb.git # tested with b4a9151
 
 buildType=release
@@ -94,7 +94,7 @@ The following was tested with reducedThrust@2745b6b4.
 
 Create a file named `buildOmegah.sh` with the following contents:
 
-```
+```bash
 git clone -b reducedThrust git@github.com:SCOREC/omega_h.git
 
 buildType=$1
@@ -141,19 +141,19 @@ cmake --build $bdir -j8
 
 Make it executable:
 
-```
+```bash
 chmod +x buildOmegah.sh
 ```
 
 Run it:
 
-```
+```bash
 ./buildOmegah.sh release hipcc off #last argument disables libmeshb
 ```
 
 ## Test
 
-```
+```bash
 cd buildOmegahVega90a_* #edit this
 srun -A CSC262 -t 00:02:00 -q debug -N 1 -n 1 -c1 --gpus-per-task=1 ctest #this will block until the allocation is available
 ```
@@ -170,13 +170,13 @@ Create a top level directory and run all of the following commands from it (unle
 
 Create a file named `envFrontierAmd.sh` with the following contents:
 
-```
+```bash
 module load PrgEnv-amd
 ```
 
 Source the file each time you start a new session:
 
-```
+```bash
 source envFrontierAmd.sh
 ```
 
@@ -184,7 +184,7 @@ source envFrontierAmd.sh
 
 Create a file named `installKokkos.sh` with the following contents:
 
-```
+```bash
 git clone -b 4.0.01 git@github.com:Kokkos/kokkos.git
 
 bdir=$PWD/buildKokkosVega90a_amd
@@ -207,13 +207,13 @@ cmake --build $bdir -j8 --target install
 
 Make it executable:
 
-```
+```bash
 chmod +x installKokkos.sh
 ```
 
 Run it:
 
-```
+```bash
 ./installKokkos.sh
 ```
 
@@ -223,7 +223,7 @@ The following was tested with reducedThrust@5e333078.
 
 Create a file named `installOmegah.sh` with the following contents:
 
-```
+```bash
 git clone -b reducedThrust git@github.com:SCOREC/omega_h.git
 
 bdir=$PWD/buildOmegahVega90a_amd
@@ -245,19 +245,19 @@ cmake --build $bdir -j8
 
 Make it executable:
 
-```
+```bash
 chmod +x installOmegah.sh
 ```
 
 Run it:
 
-```
+```bash
 ./installOmegah.sh
 ```
 
 ## Test
 
-```
+```bash
 cd buildOmegahVega90a_amd
 salloc -A CSC262 -t 00:10:00 -q debug -N 1 #this will block until the allocation is available
 #once the allocation is granted
