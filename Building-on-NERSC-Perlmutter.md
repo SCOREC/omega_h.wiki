@@ -2,7 +2,7 @@ The following was tested with SCOREC/omega_h reducedThrust@2745b6b4 and Kokkos m
 
 ## environment setup
 
-```
+```bash
 module load PrgEnv-gnu
 module load cudatoolkit/11.5
 module load cmake/3.24.3
@@ -14,7 +14,7 @@ module load cmake/3.24.3
 
 ### libmeshb - if running deltawing adapt benchmark
 
-```
+```bash
 git clone git@github.com:LoicMarechal/libMeshb.git
 bdir=build-libMeshb-perlGcc11
 cmake -S libMeshb -B $bdir \
@@ -27,7 +27,7 @@ cmake --build $bdir --target install -j8
 
 ### Kokkos
 
-```
+```bash
 bdir=build-kokkos-perlGcc11
 cmake -S kokkos -B $bdir \
   -DBUILD_SHARED_LIBS=ON \
@@ -44,7 +44,7 @@ cmake -S kokkos -B $bdir \
 
 ### Omega_h - MPI off
 
-```
+```bash
 #!/bin/bash -ex
 
 usage="Usage: $0  <mpi=on|off> <libmeshb=on|off>"
@@ -74,14 +74,14 @@ cmake --build $bdir -j8
 
 clone repo of inputs:
 
-```
+```bash
 git lfs install #there will be some errors about this not being a git repo - ignore them /flamesuiton
 git clone git@github.com:UGAWG/parallel-adapt-results.git 
 ```
 
 create slurm run script `runDelta.sh` and submit with `sbatch runDelta.sh`.  Note, the directory of inputs, the binary `ugawg_hsc`, and the slurm run script are all expected to be in the `$PSCRATCH/omegahDeltaWingAdapt` directory in perlmutter scratch.
 
-```
+```bash
 #!/bin/bash
 #SBATCH -A <YourProject>
 #SBATCH -C gpu
@@ -120,7 +120,7 @@ done
 
 Building with `PrgEnv-nvidia/8.2.0` (Nvidia HPC SDK 21.7) and the default `cuda/11.3` results in a hang during the compilation of `Omega_h_adj.cpp`.  Switching the cuda module to `cuda/11.1.1` or `cuda/11.0.3` results in the following compatibility errors:
 
-```
+```bash
 In file included from /global/homes/c/cwsmith/omegahHackathon/omega_h/src/Omega_h_library.cpp:31:0:
 /opt/nvidia/hpc_sdk/Linux_x86_64/21.7/compilers/include/xmmintrin.h:25:2: error: #error "This version of <xmmintrin.h> does not work with this compiler."
  #error "This version of <xmmintrin.h> does not work with this compiler."
