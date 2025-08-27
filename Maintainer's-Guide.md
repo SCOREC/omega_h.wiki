@@ -15,8 +15,20 @@
 ```
 This issue is to document functionality and features added to Omega_h since the #.#.# release (SHA1):
 
- - <feature> (issue/PR link)
- - <otherfeature> (issue/PR link)
+New functionality or feature support:
+
+- <feature> (SHA1,issueNumber)
+- ...
+
+Bug Fixes:
+
+- <feature> (SHA1,issueNumber)
+- ...
+
+Other Updates and Improvements:
+
+- <feature> (SHA1,issueNumber)
+- ...
 ```
 
 2. apply the issue/PR label 'scorec-v#.#.#' to significant issues and PR that are part of the release
