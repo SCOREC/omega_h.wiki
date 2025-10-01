@@ -120,4 +120,7 @@ chmod +x testSpackOmegah.sh
 ./testSpackOmegah.sh omegah####
 ```
 
-5. Create a PR to Spack `develop`.
+
+
+5. Create a PR to spack-packages develop.
+
