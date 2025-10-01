@@ -49,14 +49,17 @@ see issue #<###>
 
 ## Updating the spack version
 
-1. Create a branch of spack `develop`
+
+1. Clone spack and spack-packages then create a branch of spack-packages
 
 ```
-git clone -b develop git@github.com:spack/spack.git 
-cd spack
-git checkout -b omegah#### 
-git remote add scorec git@github.com:SCOREC/spack.git # add scorec remote for the new branch
-source share/spack/setup-env.sh
+git clone -b develop --depth=2 git@github.com:spack/spack.git
+git clone git@github.com:spack/spack-packages.git
+source spack/share/spack/setup-env.sh
+spack repo set --destination $PWD/spack-packages builtin
+pushd spack-packages
+git checkout -b pumi#### 
+git remote add scorec git@github.com:SCOREC/spack-packages.git # add scorec remote for the new branch
 ```
 
 2. Run `spack edit omega-h` to edit `[omega-h/package.py](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/omega-h/package.py)` and change both the
@@ -76,37 +79,38 @@ Create a file named `testSpackOmegah.sh`:
 
 ```
 #!/bin/bash
-[[ $# -ne 1 ]] && echo "Test a Omega_h Spack build." && echo "Usage: $0 <branch name>" && exit 1
-branch=$1
+set -x
 date=`date +%F-%H-%M`
-ohSpackDir=$PWD/omegahSpack_${date}
-mkdir -p $ohSpackDir
-pushd $ohSpackDir
-git clone -b ${branch} git@github.com:SCOREC/spack.git
-pushd spack
+testSpackDir=$PWD/omegahSpack_${date}
+mkdir -p $testSpackDir
+cp -r spack $testSpackDir
+cp -r spack-packages $testSpackDir
 
 # setup scratch space for spack
-spackScratch=$ohSpackDir/spack_scratch
+spackScratch=$testSpackDir/spack_scratch
 mkdir -p $spackScratch
 export SPACK_USER_CACHE_PATH=$spackScratch
 export SPACK_DISABLE_LOCAL_CONFIG=true #disable use of user and system config files
 
-export SPACK_ROOT=$PWD
+export SPACK_ROOT=$testSpackDir/spack
 source $SPACK_ROOT/share/spack/setup-env.sh
 which spack # sanity check
+spack repo set --destination $testSpackDir/spack-packages builtin
+#avoid permission errors
+spack config add "config:allow_sgid:false"
 
-#add compiler
-spack compiler add /path/to/compiler/install/dir
-
-spack find #sanity check that the upstream was found
-spec="omega-h@scorec.#### ~mpi ~trilinos +kokkos"
+oh="omega-h@10.10.0-scorec"
+spec="$oh ~mpi ~trilinos +kokkos"
 spack spec -I $spec
 spack install --fail-fast $spec 
 
 #set the arch and version as needed
-spec="omega-h@scorec.#### +cuda ~mpi ~trilinos +kokkos ^kokkos+cuda+wrapper cuda_arch=## cuda_lambda=true"
+spec="$oh +cuda ~mpi ~trilinos +kokkos ^kokkos+cuda+wrapper cuda_arch=86 cuda_lambda=true"
 spack spec -I $spec
 spack install --fail-fast $spec 
+#run stand-alone tests 
+#- note, without '--keep-stage' there was a problem cleaning up the created mesh files after testing
+spack test run --keep-stage omega-h
 ```
 
 Run the script:
