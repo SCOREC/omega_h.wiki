@@ -41,7 +41,7 @@ cmake -S kokkos -B $bdir \
  -DBUILD_SHARED_LIBS=OFF\
  -DKokkos_ENABLE_DEBUG=OFF\
  -DKokkos_ENABLE_EXAMPLES=OFF\
- -DCMAKE_CXX_FLAGS="-Wno-deprecated-declarations -Wno-tautological-constant-compare"\
+ -DCMAKE_CXX_FLAGS="-Wno-deprecated-declarations -Wno-tautological-constant-compare -fno-strict-aliasing"\
  -DCMAKE_EXE_LINKER_FLAGS="-fsycl-max-parallel-link-jobs=48 -Xsycl-target-backend '-device pvc -options -ze-intel-enable-auto-large-GRF-mode'" \
  -DCMAKE_VERBOSE_MAKEFILE=OFF\
  -DCMAKE_INSTALL_PREFIX=$bdir/install
@@ -54,6 +54,7 @@ cmake -S omega_h -B $bdir \
 -DCMAKE_INSTALL_PREFIX=$bdir/install \
 -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_CXX_COMPILER=mpicxx \
+-DCMAKE_CXX_FLAGS="-fno-strict-aliasing" \
 -DCMAKE_EXE_LINKER_FLAGS="-fsycl-max-parallel-link-jobs=48 -Xsycl-target-backend '-device pvc -options -ze-intel-enable-auto-large-GRF-mode'" \
 -DBUILD_SHARED_LIBS=OFF \
 -DOmega_h_USE_CUDA=OFF \
