@@ -45,8 +45,12 @@ cmake --build buildOmegah -j8
 ```
 git clone git@github.com:UGAWG/adapt-benchmarks.git
 cd adapt-benchmarks/cone-cone
-../../buildOmegah/src/egads_lite_adapt_test --model cone-cone.step cone-cone.meshb out.meshb
+../../buildOmegah/src/egads_lite_adapt_test --model cone-cone.lite cone-cone.meshb out.meshb
 ```
+
+Using a egads lite file here:
+
+![cone-cone lite](https://github.com/user-attachments/assets/fdc7dd38-0e05-49c8-8cd9-527648e01330)
 
 ### output 
 
