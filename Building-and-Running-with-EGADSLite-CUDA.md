@@ -48,10 +48,11 @@ cd adapt-benchmarks/cone-cone
 ../../buildOmegah/src/egads_lite_adapt_test --model cone-cone.lite cone-cone.meshb out.meshb
 ```
 
-Using a egads lite file here, make sure to save as .lite file after downloading:
+Using the egads lite file here.  Make sure to right click -> 'save as' then change the extension to `.lite`:
 
 https://github.com/user-attachments/assets/fdc7dd38-0e05-49c8-8cd9-527648e01330
 
 ### output 
 
-update coming soon...
+<img width="610" height="277" alt="adapted" src="https://github.com/user-attachments/assets/053b5956-7321-4164-9500-72c7f83e532c" />
+source: CEED MS38 report
