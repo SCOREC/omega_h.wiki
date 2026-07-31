@@ -50,7 +50,7 @@ cd adapt-benchmarks/cone-cone
 
 Using a egads lite file here:
 
-![cone-cone lite](https://github.com/user-attachments/assets/fdc7dd38-0e05-49c8-8cd9-527648e01330)
+(https://github.com/user-attachments/assets/fdc7dd38-0e05-49c8-8cd9-527648e01330)
 
 ### output 
 
